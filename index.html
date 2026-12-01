@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Practice Journal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0b1020;
+  --panel: #121a2d;
+  --panel2: #182239;
+  --border: #26334c;
+  --text: #e9eefb;
+  --muted: #91a0bd;
+  --accent: #61e6a7;
+  --accent2: #60a5fa;
+  --yellow: #f5c86b;
+  --red: #fb7185;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+button, input { font: inherit; }
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #0e1526;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  overflow-y: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #61e6a7, #60a5fa);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  color: #08111e;
+  font-weight: 800;
+}
+
+.logo-text strong {
+  display: block;
+  font-size: 15px;
+}
+
+.logo-text span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nav-label {
+  color: #6e7d99;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 25px 10px 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin: 5px 0;
+  border-radius: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: .2s;
+  font-size: 14px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #1c2941;
+  color: var(--text);
+}
+
+.nav-item.active {
+  border-left: 3px solid var(--accent);
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-profile {
+  margin-top: 35px;
+  padding: 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #243a57;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.profile-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.profile-row strong {
+  font-size: 12px;
+  display: block;
+}
+
+.profile-row span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.main {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 32px;
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 32px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumb strong {
+  color: var(--text);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 14px;
+  border-radius: 10px;
+  width: 240px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: var(--accent2);
+}
+
+.status {
+  background: #132d29;
+  color: var(--accent);
+  border: 1px solid #285448;
+  padding: 9px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.hero {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 35px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(96,165,250,.15), transparent 35%),
+    radial-gradient(circle at 10% 100%, rgba(97,230,167,.09), transparent 40%),
+    var(--panel);
+  margin-bottom: 26px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #183a32;
+  color: var(--accent);
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 45px);
+  line-height: 1.15;
+  margin: 20px 0 12px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.tag {
+  padding: 8px 12px;
+  background: #18243a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #c2cee3;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 18px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.work-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.work-card:hover {
+  border-color: #47658c;
+  transform: translateY(-3px);
+}
+
+.work-card-top {
+  padding: 22px;
+}
+
+.work-number {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.work-card h3 {
+  margin: 12px 0;
+  font-size: 19px;
+}
+
+.work-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.work-meta span {
+  font-size: 10px;
+  background: #1d2a41;
+  color: #b6c5dd;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+
+.work-card-bottom {
+  border-top: 1px solid var(--border);
+  padding: 15px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.work-status {
+  color: var(--yellow);
+  font-size: 11px;
+}
+
+.open-work {
+  border: 0;
+  background: var(--accent);
+  color: #08151a;
+  font-weight: 700;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.open-work:hover {
+  filter: brightness(1.1);
+}
+
+.empty-message {
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  padding: 30px;
+  text-align: center;
+  border-radius: 15px;
+  display: none;
+}
+
+/* Детальная страница работы */
+
+.detail-view {
+  display: none;
+}
+
+.detail-header {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.back-button {
+  background: #1b2940;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.detail-header h1 {
+  margin: 10px 0;
+  font-size: 29px;
+}
+
+.detail-header p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.detail-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.detail-tab {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  padding: 10px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.detail-tab.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #143129;
+}
+
+.detail-content {
+  display: none;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.detail-content.active {
+  display: block;
+}
+
+.detail-content h2 {
+  margin-top: 0;
+}
+
+.detail-content h3 {
+  margin-top: 25px;
+}
+
+.detail-content p,
+.detail-content li {
+  color: #b5c2d9;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.detail-content ul {
+  padding-left: 22px;
+}
+
+.component-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.component-table th,
+.component-table td {
+  border: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+}
+
+.component-table th {
+  background: #1c2940;
+}
+
+.component-table td {
+  color: #b5c2d9;
+}
+
+.code-block {
+  background: #080d18;
+  border: 1px solid #26334c;
+  border-radius: 12px;
+  overflow: auto;
+  padding: 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #a9e5ca;
+  white-space: pre;
+}
+
+.video-placeholder,
+.image-placeholder {
+  border: 1px dashed #40516e;
+  background: #101a2b;
+  border-radius: 14px;
+  padding: 40px 20px;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.video-placeholder .big-icon,
+.image-placeholder .big-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.video-placeholder h3,
+.image-placeholder h3 {
+  margin: 10px 0;
+}
+
+.video-placeholder p,
+.image-placeholder p {
+  color: var(--muted);
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+  .main {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 20px;
+  }
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 15px;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .search {
+    width: 100%;
+  }
+  .hero {
+    padding: 23px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-card {
+    padding: 15px;
+  }
+  .detail-header h1 {
+    font-size: 23px;
+  }
+  .detail-content {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">
+      <strong>Arduino Journal</strong>
+      <span>Электронный журнал практики</span>
+    </div>
+  </div>
+
+  <div class="nav-label">ОСНОВНОЕ</div>
+
+  <div class="nav-item active" onclick="showHome()">
+    <span class="nav-icon">⌂</span>
+    Главная
+  </div>
+
+  <div class="nav-item" onclick="showHome(); document.getElementById('worksSection').scrollIntoView({behavior:'smooth'})">
+    <span class="nav-icon">▤</span>
+    Практические работы
+  </div>
+
+  <div class="nav-label">ЖУРНАЛ</div>
+
+  <div class="nav-item" onclick="showHome()">
+    <span class="nav-icon">📊</span>
+    Статистика
+  </div>
+
+  <div class="nav-item" onclick="showHome()">
+    <span class="nav-icon">📁</span>
+    Материалы
+  </div>
+
+  <div class="nav-label">ИНФОРМАЦИЯ</div>
+
+  <div class="nav-item" onclick="showHome()">
+    <span class="nav-icon">👤</span>
+    Профиль студента
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="profile-row">
+      <div class="profile-avatar">РК</div>
+      <div>
+        <strong>Калинин Р.</strong>
+        <span>РПО-254 · 2026</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="topbar">
+    <div class="breadcrumb">
+      Электронный журнал / <strong id="breadcrumbCurrent">Главная</strong>
+    </div>
+
+    <div class="top-actions">
+      <input class="search" id="searchInput" placeholder="Поиск практической работы..." oninput="searchWorks()">
+      <div class="status">● Журнал активен</div>
+    </div>
+  </div>
+
+  <!-- HOME VIEW -->
+  <div id="homeView">
+
+    <section class="hero">
+      <span class="hero-tag">ЭЛЕКТРОННЫЙ ЖУРНАЛ · 2026</span>
+      <h1>Практика программирования<br>микроконтроллеров Arduino</h1>
+      <p>
+        Электронный журнал практических работ. Здесь собраны задания,
+        теоретические материалы, программный код, схемы подключения,
+        фотографии и видеодемонстрации выполненных проектов.
+      </p>
+
+      <div class="hero-bottom">
+        <span class="tag">👨‍🎓 Калинин Р.</span>
+        <span class="tag">🎓 Группа РПО-254</span>
+        <span class="tag">⚙️ Arduino Uno</span>
+        <span class="tag">📅 2026</span>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>Обзор журнала</h2>
+      <p>Обновляется по мере добавления работ</p>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-number" id="totalWorks">1</div>
+        <div class="stat-label">Практических работ</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number">1</div>
+        <div class="stat-label">Добавлено в журнал</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🎥</div>
+        <div class="stat-number">0</div>
+        <div class="stat-label">Видео загружено</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🧩</div>
+        <div class="stat-number">1</div>
+        <div class="stat-label">Проект в журнале</div>
+      </div>
+    </section>
+
+    <div class="section-title" id="worksSection">
+      <h2>Практические работы</h2>
+      <p>Выберите работу для подробного изучения</p>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+
+      <!-- WORK 2.1 -->
+      <article class="work-card" data-search="2.1 яркость светодиода управление яркостью pwm arduino кнопка">
+        <div class="work-card-top">
+          <div class="work-number">ПРАКТИЧЕСКАЯ РАБОТА №2.1</div>
+          <h3>Управление яркостью светодиода</h3>
+          <p>
+            Изменение яркости светодиода с помощью кнопок и функции
+            analogWrite() на Arduino.
+          </p>
+
+          <div class="work-meta">
+            <span>Arduino Uno</span>
+            <span>PWM</span>
+            <span>2 кнопки</span>
+            <span>LED</span>
+          </div>
+        </div>
+
+        <div class="work-card-bottom">
+          <span class="work-status">● Материал добавлен</span>
+          <button class="open-work" onclick="openWork('work21')">Открыть работу →</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-message" id="emptyMessage">
+      По вашему запросу ничего не найдено.
+    </div>
+
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="detailView" class="detail-view">
+
+    <section class="detail-header">
+      <button class="back-button" onclick="showHome()">← Назад к журналу</button>
+
+      <div class="work-number">ПРАКТИЧЕСКАЯ РАБОТА №2.1</div>
+
+      <h1>Управление яркостью светодиода</h1>
+
+      <p>
+        Практическое изучение управления яркостью светодиода
+        посредством широтно-импульсной модуляции (PWM) и
+        использования кнопок для изменения значения яркости.
+      </p>
+
+      <div class="work-meta">
+        <span>Arduino Uno</span>
+        <span>Цифровой вывод 11</span>
+        <span>Кнопки 10 и 12</span>
+        <span>27 ноября 2026</span>
+      </div>
+    </section>
+
+    <div class="detail-tabs">
+      <button class="detail-tab active" onclick="switchTab('overview',this)">Описание</button>
+      <button class="detail-tab" onclick="switchTab('components',this)">Компоненты</button>
+      <button class="detail-tab" onclick="switchTab('code',this)">Код</button>
+      <button class="detail-tab" onclick="switchTab('theory',this)">Теория</button>
+      <button class="detail-tab" onclick="switchTab('scheme',this)">Схема</button>
+      <button class="detail-tab" onclick="switchTab('photos',this)">Фото</button>
+      <button class="detail-tab" onclick="switchTab('video',this)">Видео</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="detail-content active" id="overview">
+      <h2>Описание практической работы</h2>
+
+      <h3>Цель работы</h3>
+      <p>
+        Изучить принцип управления яркостью светодиода с помощью
+        микроконтроллера Arduino. Научиться использовать кнопки для
+        увеличения и уменьшения значения яркости, а также применять
+        функцию analogWrite() для управления выходным сигналом.
+      </p>
+
+      <h3>Задание</h3>
+      <p>
+        Собрать схему на платформе Arduino, подключить светодиод
+        и кнопки управления, разработать программу, позволяющую
+        изменять яркость светодиода с помощью кнопок.
+      </p>
+
+      <h3>Принцип работы</h3>
+      <ul>
+        <li>При нажатии первой кнопки значение яркости увеличивается.</li>
+        <li>При нажатии второй кнопки значение яркости уменьшается.</li>
+        <li>Значение яркости ограничивается диапазоном от 0 до 255.</li>
+        <li>Arduino передаёт управляющий сигнал на светодиод.</li>
+        <li>Светодиод изменяет яркость в соответствии с текущим значением.</li>
+      </ul>
+
+      <h3>Алгоритм работы</h3>
+      <ol>
+        <li>Инициализация переменной level.</li>
+        <li>Настройка входов кнопок и выхода светодиода.</li>
+        <li>Проверка состояния кнопки увеличения яркости.</li>
+        <li>Проверка состояния кнопки уменьшения яркости.</li>
+        <li>Изменение значения level.</li>
+        <li>Передача значения на светодиод через analogWrite().</li>
+        <li>Повторение цикла.</li>
+      </ol>
+
+      <h3>Результат</h3>
+      <p>
+        В результате выполнения практической работы создана программа,
+        позволяющая управлять яркостью светодиода при помощи двух кнопок.
+        Яркость может изменяться в пределах установленного диапазона.
+      </p>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="detail-content" id="components">
+      <h2>Используемые компоненты</h2>
+
+      <p>
+        Для выполнения практической работы используются электронные
+        компоненты и плата Arduino Uno.
+      </p>
+
+      <table class="component-table">
+        <thead>
+          <tr>
+            <th>Компонент</th>
+            <th>Количество</th>
+            <th>Назначение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Arduino Uno</td>
+            <td>1</td>
+            <td>Управление схемой и выполнение программы</td>
+          </tr>
+          <tr>
+            <td>Светодиод</td>
+            <td>1</td>
+            <td>Отображение изменения яркости</td>
+          </tr>
+          <tr>
+            <td>Кнопка</td>
+            <td>2</td>
+            <td>Увеличение и уменьшение яркости</td>
+          </tr>
+          <tr>
+            <td>Резистор</td>
+            <td>По схеме</td>
+            <td>Ограничение электрического тока</td>
+          </tr>
+          <tr>
+            <td>Макетная плата</td>
+            <td>1</td>
+            <td>Монтаж схемы без пайки</td>
+          </tr>
+          <tr>
+            <td>Соединительные провода</td>
+            <td>Комплект</td>
+            <td>Соединение электронных компонентов</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Arduino Uno</h3>
+      <p>
+        Arduino Uno — плата на основе микроконтроллера, предназначенная
+        для создания электронных устройств и программируемых систем.
+        Она используется для чтения сигналов от кнопок и управления
+        светодиодом.
+      </p>
+
+      <h3>Светодиод</h3>
+      <p>
+        Светодиод — полупроводниковый электронный компонент, который
+        излучает свет при прохождении через него электрического тока.
+        В данной работе используется для отображения уровня яркости.
+      </p>
+
+      <h3>Кнопки</h3>
+      <p>
+        Кнопки используются для передачи команд микроконтроллеру.
+        Одна кнопка отвечает за увеличение яркости, другая — за её уменьшение.
+      </p>
+
+      <h3>Резисторы</h3>
+      <p>
+        Резисторы применяются для ограничения электрического тока
+        и обеспечения безопасной работы электронных компонентов.
+      </p>
+
+      <h3>Макетная плата</h3>
+      <p>
+        Макетная плата позволяет временно собирать электронные схемы
+        без пайки. Компоненты соединяются при помощи контактных отверстий.
+      </p>
+    </section>
+
+    <!-- CODE -->
+    <section class="detail-content" id="code">
+      <h2>Программный код Arduino</h2>
+
+      <p>
+        Программа использует переменную level для хранения текущего
+        уровня яркости светодиода. Значение изменяется при нажатии
+        кнопок и передаётся на выход с помощью analogWrite().
+      </p>
+
+      <div class="code-block">int level = 0;
+
+void setup() {
+  pinMode(12, INPUT);
+  pinMode(10, INPUT);
+  pinMode(11, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(12) == HIGH) {
+    if (level + 1 <= 255) {
+      level = level + 1;
+    }
+  }
+
+  if (digitalRead(10) == HIGH) {
+    if (level - 1 >= 0) {
+      level = level - 1;
+    }
+  }
+
+  analogWrite(11, level);
+  delay(10);
+}</div>
+
+      <h3>Разбор программного кода</h3>
+
+      <p><strong>int level = 0;</strong></p>
+      <p>
+        Создаётся целочисленная переменная level. Она хранит значение
+        текущей яркости светодиода. Изначально значение равно нулю.
+      </p>
+
+      <p><strong>void setup()</strong></p>
+      <p>
+        Функция setup() выполняется один раз при запуске Arduino.
+        В ней выполняется настройка используемых выводов.
+      </p>
+
+      <p><strong>pinMode(12, INPUT);</strong></p>
+      <p>
+        Настраивает цифровой вывод 12 как вход для считывания
+        состояния кнопки увеличения яркости.
+      </p>
+
+      <p><strong>pinMode(10, INPUT);</strong></p>
+      <p>
+        Настраивает цифровой вывод 10 как вход для считывания
+        состояния кнопки уменьшения яркости.
+      </p>
+
+      <p><strong>pinMode(11, OUTPUT);</strong></p>
+      <p>
+        Настраивает цифровой вывод 11 как выход для управления светодиодом.
+      </p>
+
+      <p><strong>digitalRead()</strong></p>
+      <p>
+        Функция считывает цифровое состояние входа. Она позволяет
+        определить, нажата ли кнопка.
+      </p>
+
+      <p><strong>if (level + 1 &lt;= 255)</strong></p>
+      <p>
+        Проверяет, можно ли увеличить яркость, не превышая
+        максимальное значение 255.
+      </p>
+
+      <p><strong>level = level + 1;</strong></p>
+      <p>
+        Увеличивает значение яркости на единицу.
+      </p>
+
+      <p><strong>if (level - 1 &gt;= 0)</strong></p>
+      <p>
+        Проверяет, можно ли уменьшить значение яркости,
+        не опускаясь ниже нуля.
+      </p>
+
+      <p><strong>analogWrite(11, level);</strong></p>
+      <p>
+        Передаёт управляющее значение на вывод 11. Значение level
+        определяет уровень PWM-сигнала и воспринимаемую яркость светодиода.
+      </p>
+
+      <p><strong>delay(10);</strong></p>
+      <p>
+        Создаёт небольшую задержку в 10 миллисекунд между
+        повторениями цикла.
+      </p>
+    </section>
+
+    <!-- THEORY -->
+    <section class="detail-content" id="theory">
+      <h2>Теоретические сведения</h2>
+
+      <h3>Широтно-импульсная модуляция (PWM)</h3>
+      <p>
+        PWM (Pulse Width Modulation) — метод управления средним
+        значением сигнала посредством изменения ширины импульсов.
+        Он используется для управления яркостью светодиодов,
+        скоростью двигателей и другими устройствами.
+      </p>
+
+      <h3>Принцип PWM</h3>
+      <p>
+        В режиме PWM сигнал периодически переключается между
+        высоким и низким уровнями. Изменение доли времени,
+        в течение которого сигнал находится в высоком состоянии,
+        позволяет изменять среднее воздействие сигнала на нагрузку.
+      </p>
+
+      <h3>Диапазон значений</h3>
+      <p>
+        В программе используется диапазон от 0 до 255.
+        Значение 0 соответствует минимальному управляющему уровню,
+        а 255 — максимальному.
+      </p>
+
+      <h3>Функция analogWrite()</h3>
+      <p>
+        Функция analogWrite() используется для формирования PWM-сигнала
+        на поддерживаемых выводах Arduino. В данной работе функция
+        вызывается с номером вывода 11 и текущим значением переменной level.
+      </p>
+
+      <h3>Функция digitalRead()</h3>
+      <p>
+        Функция digitalRead() используется для чтения цифрового состояния
+        выбранного вывода. В этой работе она применяется для определения
+        состояния двух кнопок.
+      </p>
+    </section>
+
+    <!-- SCHEME -->
+    <section class="detail-content" id="scheme">
+      <h2>Схема подключения</h2>
+
+      <p>
+        Здесь будет размещена схема подключения компонентов
+        к Arduino Uno. Схема будет добавлена после загрузки
+        скриншота выполненной работы.
+      </p>
+
+      <div class="image-placeholder">
+        <div class="big-icon">🔌</div>
+        <h3>Схема подключения</h3>
+        <p>Сюда будет добавлена схема практической работы №2.1</p>
+      </div>
+
+      <h3>Используемые выводы</h3>
+
+      <table class="component-table">
+        <thead>
+          <tr>
+            <th>Вывод Arduino</th>
+            <th>Назначение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10</td>
+            <td>Кнопка уменьшения яркости</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Управление светодиодом посредством PWM</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>Кнопка увеличения яркости</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PHOTOS -->
+    <section class="detail-content" id="photos">
+      <h2>Фотографии практической работы</h2>
+
+      <p>
+        В этом разделе будут размещены фотографии собранной схемы,
+        процесса выполнения задания и итогового результата.
+      </p>
+
+      <div class="image-placeholder">
+        <div class="big-icon">📷</div>
+        <h3>Фотографии пока не добавлены</h3>
+        <p>После получения фотографий они будут размещены здесь.</p>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="detail-content" id="video">
+      <h2>Видеодемонстрация</h2>
+
+      <p>
+        Видеоматериал демонстрирует работу схемы, изменение яркости
+        светодиода и реакцию системы на нажатие кнопок.
+      </p>
+
+      <div class="video-placeholder">
+        <div class="big-icon">🎬</div>
+        <h3>Видео практической работы №2.1</h3>
+        <p>Видео будет добавлено после загрузки записи.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    Arduino Practice Journal · Калинин Р. · РПО-254 · 2026
+  </footer>
+
+</main>
+</div>
+
+<script>
+function showHome() {
+  document.getElementById("homeView").style.display = "block";
+  document.getElementById("detailView").style.display = "none";
+  document.getElementById("breadcrumbCurrent").textContent = "Главная";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function openWork(id) {
+  document.getElementById("homeView").style.display = "none";
+  document.getElementById("detailView").style.display = "block";
+  document.getElementById("breadcrumbCurrent").textContent =
+    "Практическая работа №2.1";
+
+  switchTab("overview", document.querySelector(".detail-tab"));
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function switchTab(tabId, button) {
+  document.querySelectorAll(".detail-content").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".detail-tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  document.getElementById(tabId).classList.add("active");
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const firstTab = document.querySelector(".detail-tab");
+    firstTab.classList.add("active");
+  }
+}
+
+function searchWorks() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const cards = document.querySelectorAll(".work-card");
+  let found = 0;
+
+  cards.forEach(card => {
+    const text = card.dataset.search.toLowerCase();
+    const visible = text.includes(query);
+
+    card.style.display = visible ? "block" : "none";
+
+    if (visible) found++;
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    found === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
