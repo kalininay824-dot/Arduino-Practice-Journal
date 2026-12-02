@@ -542,6 +542,67 @@ button, input { font: inherit; }
   color: var(--muted);
 }
 
+.video-archive-section {
+  margin-top: 42px;
+  scroll-margin-top: 24px;
+}
+.video-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.video-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.video-item h3 { margin: 8px 0 10px; font-size: 17px; }
+.video-item p, .video-item li {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.video-item ul { padding-left: 19px; }
+.video-date {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+.video-player {
+  display: block;
+  width: 100%;
+  max-height: 390px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #05080e;
+}
+.video-file-link {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--accent2);
+  font-size: 12px;
+  text-decoration: none;
+}
+.video-file-link:hover { text-decoration: underline; }
+.video-note {
+  padding: 12px 14px;
+  background: #18243a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #c2cee3;
+}
+@media (max-width: 800px) {
+  .video-archive-grid { grid-template-columns: 1fr; }
+}
 .footer {
   border-top: 1px solid var(--border);
   margin-top: 40px;
@@ -636,6 +697,10 @@ button, input { font: inherit; }
     <span class="nav-icon">▤</span>
     Практические работы
   </div>
+  <div class="nav-item" onclick="showHome(); setTimeout(() => document.getElementById('videoArchive').scrollIntoView({behavior:'smooth'}), 60)">
+    <span class="nav-icon">🎬</span>
+    Видео работ
+  </div>
 
   <div class="nav-label">ЖУРНАЛ</div>
 
@@ -709,26 +774,26 @@ button, input { font: inherit; }
     <section class="stats">
       <div class="stat-card">
         <div class="stat-icon">📚</div>
-        <div class="stat-number" id="totalWorks">1</div>
+        <div class="stat-number" id="totalWorks">6</div>
         <div class="stat-label">Практических работ</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">✅</div>
-        <div class="stat-number">1</div>
+        <div class="stat-number">6</div>
         <div class="stat-label">Добавлено в журнал</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🎥</div>
-        <div class="stat-number">0</div>
+        <div class="stat-number">7</div>
         <div class="stat-label">Видео загружено</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🧩</div>
-        <div class="stat-number">1</div>
-        <div class="stat-label">Проект в журнале</div>
+        <div class="stat-number">6</div>
+        <div class="stat-label">Проектов в журнале</div>
       </div>
     </section>
 
@@ -738,6 +803,61 @@ button, input { font: inherit; }
     </div>
 
     <div class="work-grid" id="workGrid">
+
+      <!-- PROJECT: MOLBERT -->
+      <article class="work-card" data-search="проект 4 мольберт матрица светодиодная 8x8 потенциометры 74hc595">
+        <div class="work-card-top">
+          <div class="work-number">ПРОЕКТ №4 · УРОВЕНЬ 2 · 16 ОКТЯБРЯ</div>
+          <h3>Мольберт</h3>
+          <p>Электронный мольберт: управление светящейся точкой на матрице 8×8 с помощью двух потенциометров.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>Матрица 8×8</span><span>74HC595</span><span>2 потенциометра</span></div>
+        </div>
+        <div class="work-card-bottom"><span class="work-status">● Видео от 21 октября</span><button class="open-work" onclick="document.getElementById('archive-molbert').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+      </article>
+
+      <!-- PROJECT: PING PONG -->
+      <article class="work-card" data-search="пинг понг ping pong игра два игрока светодиоды кнопки пьезодинамик">
+        <div class="work-card-top">
+          <div class="work-number">ПРОЕКТ · УРОВЕНЬ 4 · 23 ОКТЯБРЯ</div>
+          <h3>Пинг-Понг</h3>
+          <p>Игра для двух игроков: светодиоды показывают движение мяча, а кнопки используются для отражения удара.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>6 светодиодов</span><span>2 кнопки</span><span>Звук</span></div>
+        </div>
+        <div class="work-card-bottom"><span class="work-status">● Видео от 23 октября</span><button class="open-work" onclick="document.getElementById('archive-pingpong').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+      </article>
+
+      <!-- PROJECT: CATCH THE MOLE -->
+      <article class="work-card" data-search="поймай крота catch the mole проект 8 четыре кнопки lcd дисплей">
+        <div class="work-card-top">
+          <div class="work-number">ПРОЕКТ №8 · УРОВЕНЬ 3 · 30 ОКТЯБРЯ</div>
+          <h3>Поймай крота</h3>
+          <p>Игра на Arduino с четырьмя игровыми кнопками, световой индикацией, звуковой обратной связью и подсчётом очков.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>4 кнопки</span><span>LCD 16×2</span><span>Пьезодинамик</span></div>
+        </div>
+        <div class="work-card-bottom"><span class="work-status">● Видео от 28 октября</span><button class="open-work" onclick="document.getElementById('archive-mole').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+      </article>
+
+      <!-- PROJECT: MORSE TELEGRAPH -->
+      <article class="work-card" data-search="световой телеграф матрица 8x8 max7219 морзе проект 10">
+        <div class="work-card-top">
+          <div class="work-number">ПРОЕКТ №10 · УРОВЕНЬ 4 · 6 НОЯБРЯ</div>
+          <h3>Световой телеграф на матрице MAX7219</h3>
+          <p>Ввод точек и тире азбуки Морзе одной кнопкой, звуковая сигнализация и отображение расшифрованной буквы на матрице.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>MAX7219</span><span>Азбука Морзе</span><span>Кнопка</span></div>
+        </div>
+        <div class="work-card-bottom"><span class="work-status">● Видео от 6 ноября</span><button class="open-work" onclick="document.getElementById('archive-telegraph').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+      </article>
+
+      <!-- PROJECT: FIRE WATER EARTH -->
+      <article class="work-card" data-search="огонь вода земля rgb светодиод два игрока проект 9">
+        <div class="work-card-top">
+          <div class="work-number">ПРОЕКТ №9 · УРОВЕНЬ 4 · 11 НОЯБРЯ</div>
+          <h3>Огонь, вода, земля</h3>
+          <p>Схема на Arduino с двумя RGB-светодиодами и двумя кнопками для переключения цветовой индикации игроков.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>2 RGB LED</span><span>2 кнопки</span><span>6 резисторов</span></div>
+        </div>
+        <div class="work-card-bottom"><span class="work-status">● Видео от 11 ноября</span><button class="open-work" onclick="document.getElementById('archive-firewater').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+      </article>
 
       <!-- WORK 2.1 -->
       <article class="work-card" data-search="2.1 яркость светодиода управление яркостью pwm arduino кнопка">
@@ -768,6 +888,106 @@ button, input { font: inherit; }
     <div class="empty-message" id="emptyMessage">
       По вашему запросу ничего не найдено.
     </div>
+
+    <!-- VIDEO ARCHIVE: all practical work recordings -->
+    <section class="video-archive-section" id="videoArchive">
+      <div class="section-title">
+        <h2>Видеотека практических работ</h2>
+        <p>7 записей · 6 практических проектов</p>
+      </div>
+      <div class="video-archive-grid">
+
+        <article class="video-item" id="archive-molbert">
+          <span class="video-date">16 октября · запись 21 октября 2026</span>
+          <h3>Проект №4. Мольберт</h3>
+          <p><strong>Цель:</strong> создать электронный мольберт на Arduino UNO и изучить управление координатами светящейся точки на матрице 8×8 двумя потенциометрами.</p>
+          <p><strong>Состав:</strong> Arduino UNO, светодиодная матрица 8×8, два потенциометра, регистр 74HC595 по схеме Tinkercad, макетная плата и соединительные провода.</p>
+          <p><strong>Принцип работы:</strong> два потенциометра задают положение точки по горизонтали и вертикали; управляющая логика передаёт состояние на матрицу через сдвиговый регистр.</p>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/01_Molbert_2026-10-21.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/01_Molbert_2026-10-21.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
+        </article>
+
+        <article class="video-item" id="archive-pingpong">
+          <span class="video-date">23 октября 2026</span>
+          <h3>Проект. Уровень 4 — Пинг-Понг</h3>
+          <p><strong>Цель:</strong> создать игру «Пинг-Понг» для двух игроков на Arduino UNO.</p>
+          <p><strong>Состав:</strong> Arduino UNO, макетная плата, 6 светодиодов, 6 резисторов 220 Ом, 2 резистора 10 кОм, 2 кнопки, пьезодинамик и соединительные провода.</p>
+          <p><strong>Принцип работы:</strong> светодиоды отображают положение мяча. Игрок должен нажать кнопку, когда мяч оказывается в его красной зоне. Успешный удар меняет направление и ускоряет движение; при промахе очко получает соперник.</p>
+          <p><strong>Основные выводы по заданному скетчу:</strong> кнопки подключены к D2 и D13, пьезодинамик — к D12, светодиоды — к D6–D11. Для отсчёта времени используется millis().</p>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/02_Ping-Pong_2026-10-23.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/02_Ping-Pong_2026-10-23.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
+        </article>
+
+        <article class="video-item" id="archive-mole">
+          <span class="video-date">30 октября 2026</span>
+          <h3>Проект №8. Уровень 3 — Поймай крота</h3>
+          <p><strong>Цель:</strong> собрать и запрограммировать электронную игру «Поймай крота» в Tinkercad на базе Arduino UNO.</p>
+          <p><strong>Состав по отчёту о выполнении:</strong> Arduino UNO, макетная плата, 4 игровые кнопки, 4 игровых светодиода и зелёный индикатор, резисторы 220 Ом, пьезодинамик, LCD 16×2 и потенциометр контрастности.</p>
+          <p><strong>Принцип работы:</strong> программа случайно выбирает один из четырёх светодиодов. Игрок нажимает соответствующую кнопку; правильные ответы и промахи учитываются отдельно, результат выводится на LCD, звуковые сигналы сопровождают действия.</p>
+          <div class="video-note">Примечание: в задании преподавателя перечислены 4 светодиода и резисторы 10 кОм для кнопок. В отчёте о фактической сборке описаны LCD 16×2, потенциометр и пятый зелёный индикатор; кнопки использованы с INPUT_PULLUP. Это различие сохранено по материалам отчёта.</div>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/03_Poymai_krota_2026-10-28.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/03_Poymai_krota_2026-10-28.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
+        </article>
+
+        <article class="video-item" id="archive-telegraph">
+          <span class="video-date">6 ноября 2026</span>
+          <h3>Проект №10. Световой телеграф на матрице 8×8 MAX7219</h3>
+          <p><strong>Цель:</strong> передавать буквы азбукой Морзе с помощью одной кнопки, воспроизводить звуковой сигнал и отображать расшифрованную букву на светодиодной матрице.</p>
+          <p><strong>Состав:</strong> Arduino UNO, макетная плата, кнопка, пьезодинамик, матрица 8×8 MAX7219 и джамперные провода.</p>
+          <p><strong>Принцип работы по отчёту:</strong> короткое нажатие длительностью менее 250 мс считается точкой, длительное — тире. После паузы программа сопоставляет последовательность с таблицей Морзе и выводит букву на матрицу.</p>
+          <p><strong>Подключения из отчёта:</strong> DIN — D11, CLK — D13, CS — D4, кнопка — D5, пьезодинамик — D6.</p>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/04_Svetovoy_telegraph_MAX7219_2026-11-06.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/04_Svetovoy_telegraph_MAX7219_2026-11-06.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
+        </article>
+
+        <article class="video-item" id="archive-firewater">
+          <span class="video-date">11 ноября 2026</span>
+          <h3>Проект №9. Огонь, вода, земля</h3>
+          <p><strong>Цель:</strong> собрать схему на Arduino UNO с двумя кнопками и двумя RGB-светодиодами и написать программу реакции на действия игроков.</p>
+          <p><strong>Состав по заданию:</strong> Arduino UNO, макетная плата, 2 RGB-светодиода с общим катодом, 6 резисторов 220 Ом, 2 резистора 10 кОм, 2 кнопки и соединительные провода.</p>
+          <p><strong>Реализация по отчёту:</strong> кнопки подключены к D2 и D4. Каналы первого RGB используют D3, D5 и D6; второго — D9, D10 и D11. Нажатие первой кнопки включает красный цвет первого RGB, второй — синий цвет второго RGB.</p>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/05_Ogon_voda_zemlya_2026-11-11.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/05_Ogon_voda_zemlya_2026-11-11.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
+        </article>
+
+        <article class="video-item" id="archive-brightness">
+          <span class="video-date">27 ноября 2026</span>
+          <h3>Практическая работа №2.1. Управление яркостью светодиода</h3>
+          <p><strong>Цель:</strong> изучить управление яркостью светодиода двумя кнопками на Arduino UNO с помощью функции analogWrite() и широтно-импульсной модуляции (ШИМ).</p>
+          <p><strong>Состав по отчёту:</strong> Arduino UNO, светодиод, 2 кнопки, резистор 220 Ом, 2 резистора 10 кОм, макетная плата и провода.</p>
+          <p><strong>Алгоритм:</strong> кнопка D12 увеличивает переменную level, кнопка D10 уменьшает её. Значение ограничивается диапазоном 0–255 и передаётся на PWM-вывод D11.</p>
+          <h4>Видео 1. Физическая сборка схемы</h4>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" target="_blank" rel="noopener">Открыть видео физической сборки</a>
+          <h4>Видео 2. Проверка схемы в симуляции</h4>
+          <video class="video-player" controls preload="metadata" playsinline>
+            <source src="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение MP4.
+          </video>
+          <a class="video-file-link" href="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" target="_blank" rel="noopener">Открыть видео симуляции</a>
+        </article>
+
+      </div>
+      <div class="video-note">Видео хранятся в репозитории журнала. Для воспроизведения нажмите кнопку запуска в проигрывателе. Если ролик не запускается, используйте ссылку «Открыть видео отдельным файлом».</div>
+    </section>
 
   </div>
 
@@ -1148,11 +1368,18 @@ void loop() {
         светодиода и реакцию системы на нажатие кнопок.
       </p>
 
-      <div class="video-placeholder">
-        <div class="big-icon">🎬</div>
-        <h3>Видео практической работы №2.1</h3>
-        <p>Видео будет добавлено после загрузки записи.</p>
-      </div>
+      <h3>Физическая сборка схемы</h3>
+      <video class="video-player" controls preload="metadata" playsinline>
+        <source src="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение MP4.
+      </video>
+      <a class="video-file-link" href="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" target="_blank" rel="noopener">Открыть видео физической сборки</a>
+      <h3>Проверка схемы в симуляции</h3>
+      <video class="video-player" controls preload="metadata" playsinline>
+        <source src="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение MP4.
+      </video>
+      <a class="video-file-link" href="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" target="_blank" rel="noopener">Открыть видео симуляции</a>
     </section>
 
   </div>
