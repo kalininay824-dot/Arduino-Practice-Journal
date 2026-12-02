@@ -647,6 +647,183 @@ button, input { font: inherit; }
   font-size: 12px;
   color: #c2cee3;
 }
+.project-details-section {
+  margin: 28px 0 36px;
+  scroll-margin-top: 22px;
+}
+.project-detail-card {
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.project-detail-card[open] {
+  border-color: #42617d;
+}
+.project-detail-card > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  color: var(--text);
+  font-weight: 700;
+}
+.project-detail-card > summary::-webkit-details-marker { display: none; }
+.project-detail-card > summary:after {
+  content: "+";
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+}
+.project-detail-card[open] > summary:after { content: "−"; }
+.project-detail-card > summary:hover { background: #18243a; }
+.project-detail-card .summary-subtitle {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.project-detail-body {
+  padding: 0 20px 22px;
+  border-top: 1px solid var(--border);
+}
+.project-detail-body h4 {
+  color: var(--accent);
+  font-size: 14px;
+  margin: 22px 0 8px;
+}
+.project-detail-body p,
+.project-detail-body li {
+  color: #b5c2d9;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.project-detail-body ul,
+.project-detail-body ol { padding-left: 22px; }
+.project-detail-body code {
+  font-family: "JetBrains Mono", monospace;
+  color: #a9e5ca;
+}
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.detail-table th, .detail-table td {
+  border: 1px solid var(--border);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.detail-table th { background: #1c2940; color: var(--text); }
+.detail-table td { color: #b5c2d9; }
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.project-gallery a {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: none;
+}
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: 155px;
+  object-fit: contain;
+  background: #080d18;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 7px;
+  cursor: zoom-in;
+}
+.project-gallery a:hover { color: var(--accent); }
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+.open-video {
+  border: 1px solid var(--border);
+  background: #1b2940;
+  color: var(--text);
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.open-video:hover { border-color: var(--accent2); }
+.code-details {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  background: #0d1525;
+}
+.code-details > summary {
+  cursor: pointer;
+  color: var(--accent2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.code-details .code-block { margin-top: 12px; }
+.photo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(2,6,15,.92);
+  padding: 28px;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+.photo-modal.open { display: flex; }
+.photo-modal img {
+  max-width: min(94vw, 1400px);
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid #52617a;
+  background: #05080e;
+}
+.photo-modal button {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  border: 1px solid #60708d;
+  color: white;
+  background: #18243a;
+  border-radius: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+}
+.material-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 14px;
+}
+.material-card h3 { margin: 0 0 8px; font-size: 15px; }
+.material-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+@media (max-width: 800px) {
+  .materials-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 800px) {
   .video-library { grid-template-columns: 1fr; }
   .video-playlist { grid-template-columns: 1fr; }
@@ -752,12 +929,12 @@ button, input { font: inherit; }
 
   <div class="nav-label">ЖУРНАЛ</div>
 
-  <div class="nav-item" onclick="showHome()">
+  <div class="nav-item" onclick="showHome(); setTimeout(() => document.getElementById('statsSection').scrollIntoView({behavior:'smooth'}), 60)">
     <span class="nav-icon">📊</span>
     Статистика
   </div>
 
-  <div class="nav-item" onclick="showHome()">
+  <div class="nav-item" onclick="showHome(); setTimeout(() => document.getElementById('materialsSection').scrollIntoView({behavior:'smooth'}), 60)">
     <span class="nav-icon">📁</span>
     Материалы
   </div>
@@ -769,7 +946,7 @@ button, input { font: inherit; }
     Профиль студента
   </div>
 
-  <div class="sidebar-profile">
+  <div class="sidebar-profile" id="studentProfileSection">
     <div class="profile-row">
       <div class="profile-avatar">РК</div>
       <div>
@@ -819,7 +996,7 @@ button, input { font: inherit; }
       <p>Обновляется по мере добавления работ</p>
     </div>
 
-    <section class="stats">
+    <section class="stats" id="statsSection">
       <div class="stat-card">
         <div class="stat-icon">📚</div>
         <div class="stat-number" id="totalWorks">6</div>
@@ -860,7 +1037,7 @@ button, input { font: inherit; }
           <p>Электронный мольберт: управление светящейся точкой на матрице 8×8 с помощью двух потенциометров.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>Матрица 8×8</span><span>74HC595</span><span>2 потенциометра</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● Видео от 21 октября</span><button class="open-work" onclick="document.getElementById('archive-molbert').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-molbert')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-molbert')">Видео</button></div></div>
       </article>
 
       <!-- PROJECT: PING PONG -->
@@ -871,7 +1048,7 @@ button, input { font: inherit; }
           <p>Игра для двух игроков: светодиоды показывают движение мяча, а кнопки используются для отражения удара.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>6 светодиодов</span><span>2 кнопки</span><span>Звук</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● Видео от 23 октября</span><button class="open-work" onclick="document.getElementById('archive-pingpong').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-pingpong')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-pingpong')">Видео</button></div></div>
       </article>
 
       <!-- PROJECT: CATCH THE MOLE -->
@@ -882,7 +1059,7 @@ button, input { font: inherit; }
           <p>Игра на Arduino с четырьмя игровыми кнопками, световой индикацией, звуковой обратной связью и подсчётом очков.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>4 кнопки</span><span>LCD 16×2</span><span>Пьезодинамик</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● Видео от 28 октября</span><button class="open-work" onclick="document.getElementById('archive-mole').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-mole')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-mole')">Видео</button></div></div>
       </article>
 
       <!-- PROJECT: MORSE TELEGRAPH -->
@@ -893,7 +1070,7 @@ button, input { font: inherit; }
           <p>Ввод точек и тире азбуки Морзе одной кнопкой, звуковая сигнализация и отображение расшифрованной буквы на матрице.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>MAX7219</span><span>Азбука Морзе</span><span>Кнопка</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● Видео от 6 ноября</span><button class="open-work" onclick="document.getElementById('archive-telegraph').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-telegraph')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-telegraph')">Видео</button></div></div>
       </article>
 
       <!-- PROJECT: FIRE WATER EARTH -->
@@ -904,7 +1081,7 @@ button, input { font: inherit; }
           <p>Схема на Arduino с двумя RGB-светодиодами и двумя кнопками для переключения цветовой индикации игроков.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>2 RGB LED</span><span>2 кнопки</span><span>6 резисторов</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● Видео от 11 ноября</span><button class="open-work" onclick="document.getElementById('archive-firewater').scrollIntoView({behavior:'smooth'})">Открыть →</button></div>
+        <div class="work-card-bottom"><span class="work-status">● 1 фотография · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-firewater')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-firewater')">Видео</button></div></div>
       </article>
 
       <!-- WORK 2.1 -->
@@ -932,6 +1109,422 @@ button, input { font: inherit; }
       </article>
 
     </div>
+
+    <section class="project-details-section" id="projectDetailsSection">
+      <div class="section-title">
+        <h2>Подробное описание проектов</h2>
+        <p>Нажмите на работу, чтобы открыть цель, компоненты, подключение, алгоритм и фотографии</p>
+      </div>
+
+      <details class="project-detail-card" id="details-molbert">
+        <summary>
+          <span>Проект №4. Уровень 2 — «Мольберт»<span class="summary-subtitle">Задание 16 октября · видеозапись и фото 21 октября 2026</span></span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель работы</h4>
+          <p>Собрать трёхмерную модель электронного устройства в Tinkercad и изучить алгоритм управления координатами светящейся точки на светодиодной матрице 8×8 с помощью двух потенциометров. Горизонтальная и вертикальная координаты задаются отдельными регуляторами.</p>
+          <h4>Задание</h4>
+          <p>Создать рабочую 3D-модель, используя Arduino UNO, светодиодную матрицу 8×8 и два потенциометра, затем оформить результат по установленным требованиям.</p>
+          <h4>Компоненты и назначение</h4>
+          <ul>
+            <li><strong>Arduino UNO</strong> — считывает аналоговые значения и управляет матрицей.</li>
+            <li><strong>Светодиодная матрица 8×8</strong> — отображает рисунок из 64 световых пикселей.</li>
+            <li><strong>Два потенциометра</strong> — задают координаты X и Y; в учебном материале указан номинал 10 кОм.</li>
+            <li><strong>Сдвиговый регистр 74HC595</strong> — используется в предоставленной модели Tinkercad для последовательной передачи данных и управления столбцами.</li>
+            <li><strong>Макетная плата, резисторы и провода</strong> — обеспечивают монтаж без пайки и ограничение тока светодиодов.</li>
+          </ul>
+          <h4>Таблица подключения по отчёту</h4>
+          <table class="detail-table"><thead><tr><th>Сигнал / элемент</th><th>Вывод Arduino</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>DATA_PIN</td><td>D11</td><td>Передача последовательных данных в 74HC595</td></tr>
+            <tr><td>LATCH_PIN</td><td>D12</td><td>Фиксация переданных данных на выходах регистра</td></tr>
+            <tr><td>CLOCK_PIN</td><td>D13</td><td>Тактовые импульсы сдвига</td></tr>
+            <tr><td>anodePins[0…7]</td><td>D0…D7</td><td>Управление линиями строк матрицы</td></tr>
+            <tr><td>POT_X_PIN</td><td>A0</td><td>Горизонтальная координата X</td></tr>
+            <tr><td>POT_Y_PIN</td><td>A1</td><td>Вертикальная координата Y</td></tr>
+            <tr><td>Питание</td><td>5V / GND</td><td>Питание и общий провод</td></tr>
+          </tbody></table>
+          <div class="video-note">Важно: в учебном пособии для близкого проекта показан драйвер MAX7219, а в фактически предоставленной схеме и скетче этой работы используется 74HC595. В журнале эти два варианта не смешиваются.</div>
+          <h4>Алгоритм работы</h4>
+          <ol>
+            <li>Настроить линии DATA, LATCH и CLOCK, а также D0–D7 как выходы.</li>
+            <li>Считать положения потенциометров функцией analogRead() с A0 и A1.</li>
+            <li>Ограничить показания диапазоном 15–1005 и преобразовать их в координаты 0–7 через map().</li>
+            <li>Записать активный пиксель в массив canvas[posY][posX].</li>
+            <li>Последовательно обновить восемь столбцов матрицы с помощью shiftOut() и LATCH.</li>
+            <li>Повторять сканирование, чтобы изображение выглядело устойчивым.</li>
+          </ol>
+          <details class="code-details"><summary>Показать основной скетч Arduino</summary><pre class="code-block">const int DATA_PIN = 11;
+const int LATCH_PIN = 12;
+const int CLOCK_PIN = 13;
+const int POT_X_PIN = A0;
+const int POT_Y_PIN = A1;
+
+const int anodePins[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+const byte columnMasks[8] = {
+  0xFE, 0xFD, 0xFB, 0xF7, 0xEF, 0xDF, 0xBF, 0x7F
+};
+byte canvas[8][8] = {0};
+
+void setup() {
+  pinMode(DATA_PIN, OUTPUT);
+  pinMode(LATCH_PIN, OUTPUT);
+  pinMode(CLOCK_PIN, OUTPUT);
+  for (int i = 0; i &lt; 8; i++) {
+    pinMode(anodePins[i], OUTPUT);
+    digitalWrite(anodePins[i], LOW);
+  }
+}
+
+void loop() {
+  int rawX = constrain(analogRead(POT_X_PIN), 15, 1005);
+  int rawY = constrain(analogRead(POT_Y_PIN), 15, 1005);
+  int posX = map(rawX, 15, 1005, 0, 7);
+  int posY = map(rawY, 15, 1005, 0, 7);
+  canvas[posY][posX] = 1;
+
+  for (int col = 0; col &lt; 8; col++) {
+    for (int r = 0; r &lt; 8; r++) digitalWrite(anodePins[r], LOW);
+    digitalWrite(LATCH_PIN, LOW);
+    shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, columnMasks[col]);
+    digitalWrite(LATCH_PIN, HIGH);
+    for (int row = 0; row &lt; 8; row++) {
+      if (canvas[row][col] == 1) digitalWrite(anodePins[row], HIGH);
+    }
+    delayMicroseconds(1000);
+  }
+}</pre></details>
+          <h4>Фотографии и схема проекта</h4>
+          <div class="project-gallery">
+            <a href="photos/molbert_1.jpg" onclick="openPhoto('photos/molbert_1.jpg','Рисованная модель проекта Мольберт');return false;"><img src="photos/molbert_1.jpg" loading="lazy" alt="Рисованная модель проекта Мольберт"><span>Рисованная схема / Tinkercad</span></a>
+            <a href="photos/molbert_2.jpg" onclick="openPhoto('photos/molbert_2.jpg','Физическая сборка проекта Мольберт');return false;"><img src="photos/molbert_2.jpg" loading="lazy" alt="Физическая сборка проекта Мольберт"><span>Физическая сборка на столе</span></a>
+            <a href="photos/molbert_video_frame.jpg" onclick="openPhoto('photos/molbert_video_frame.jpg','Кадр из видеозаписи проекта Мольберт');return false;"><img src="photos/molbert_video_frame.jpg" loading="lazy" alt="Кадр из видеозаписи проекта Мольберт"><span>Кадр из видеозаписи</span></a>
+          </div>
+          <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-molbert')">Смотреть видеодемонстрацию</button></div>
+        </div>
+      </details>
+
+      <details class="project-detail-card" id="details-pingpong">
+        <summary>
+          <span>Проект. Уровень 4 — «Пинг-Понг»<span class="summary-subtitle">23 октября 2026 · Tinkercad Circuits</span></span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель работы</h4>
+          <p>Собрать и запрограммировать игру «Пинг-Понг» для двух игроков на Arduino UNO. В отчёте к выполненной версии добавлен LCD 16×2 с интерфейсом I²C, чтобы показывать очки, подачу, победу и перезапуск.</p>
+          <h4>Компоненты</h4>
+          <ul>
+            <li>Arduino Uno R3 — 1 шт.; макетная плата — 1 шт.</li>
+            <li>Светодиоды — 6 шт.; токоограничивающие резисторы 220 Ом — 6 шт.</li>
+            <li>Кнопки — 2 шт.; подтягивающие резисторы 10 кОм — 2 шт. по исходному перечню.</li>
+            <li>Пьезозуммер — 1 шт.; соединительные провода.</li>
+            <li>LCD 16×2 I²C — дополнительно описан в отчёте о выполнении.</li>
+          </ul>
+          <h4>Подключение</h4>
+          <table class="detail-table"><thead><tr><th>Элемент</th><th>Вывод Arduino</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>Шесть светодиодов</td><td>D6–D11</td><td>Положение мяча на игровом поле</td></tr>
+            <tr><td>Кнопка игрока 1</td><td>D2</td><td>Подача и отражение мяча игроком 1</td></tr>
+            <tr><td>Кнопка игрока 2</td><td>D13</td><td>Подача и отражение мяча игроком 2</td></tr>
+            <tr><td>Пьезозуммер</td><td>D12</td><td>Звуковое сопровождение</td></tr>
+            <tr><td>LCD I²C SDA / SCL</td><td>A4 / A5</td><td>Передача данных дисплею</td></tr>
+            <tr><td>LCD VCC / GND</td><td>5V / GND</td><td>Питание дисплея</td></tr>
+          </tbody></table>
+          <h4>Принцип и алгоритм игры</h4>
+          <ol>
+            <li>Шесть светодиодов показывают положение движущегося мяча.</li>
+            <li>Кнопка игрока 1 реагирует, когда мяч находится на крайнем светодиоде со стороны игрока 1; аналогично работает кнопка игрока 2.</li>
+            <li>Успешное нажатие меняет направление мяча и уменьшает интервал перемещения, то есть повышает скорость.</li>
+            <li>Если игрок не успевает нажать кнопку, очко получает соперник.</li>
+            <li>После пяти очков выводится сообщение о победе; на LCD показываются счёт и сообщения о подаче.</li>
+          </ol>
+          <div class="video-note">В отчёте для кнопок описана логика INPUT: при нажатии вход получает HIGH, а в отпущенном состоянии внешний резистор удерживает LOW. Это отличается от INPUT_PULLUP, поэтому при повторной сборке схема и логика скетча должны совпадать.</div>
+          <details class="code-details"><summary>Показать основные параметры и логику скетча</summary><pre class="code-block">#include &lt;Adafruit_LiquidCrystal.h&gt;
+Adafruit_LiquidCrystal lcd(0);
+
+const int BUTTON1 = 2;
+const int BUTTON2 = 13;
+const int BUZZER = 12;
+const int FIRST_LED = 6;
+const int LAST_LED = 11;
+const int WIN_SCORE = 5;
+
+const unsigned long START_STEP = 600;
+const unsigned long MIN_STEP = 150;
+const unsigned long SPEED_UP = 30;
+
+// Игра использует состояния:
+// WAITING_SERVE, PLAYING, GAME_OVER.
+// Мяч перемещается по светодиодам D6–D11.
+// При точном ударе направление меняется, скорость увеличивается.
+// При пропуске очко получает соперник.
+// LCD показывает счёт и сообщения о ходе игры.</pre></details>
+          <h4>Фотографии и схема проекта</h4>
+          <div class="project-gallery">
+            <a href="photos/pingpong_1.jpg" onclick="openPhoto('photos/pingpong_1.jpg','Сборка Пинг-Понг в Tinkercad');return false;"><img src="photos/pingpong_1.jpg" loading="lazy" alt="Сборка Пинг-Понг в Tinkercad"><span>Симуляция в Tinkercad</span></a>
+            <a href="photos/pingpong_2.jpg" onclick="openPhoto('photos/pingpong_2.jpg','Принципиальная схема Пинг-Понг');return false;"><img src="photos/pingpong_2.jpg" loading="lazy" alt="Принципиальная схема Пинг-Понг"><span>Принципиальная схема</span></a>
+            <a href="photos/pingpong_video_frame.jpg" onclick="openPhoto('photos/pingpong_video_frame.jpg','Кадр демонстрации Пинг-Понг');return false;"><img src="photos/pingpong_video_frame.jpg" loading="lazy" alt="Кадр демонстрации Пинг-Понг"><span>Кадр видеодемонстрации</span></a>
+          </div>
+          <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-pingpong')">Смотреть видеодемонстрацию</button></div>
+        </div>
+      </details>
+
+      <details class="project-detail-card" id="details-mole">
+        <summary>
+          <span>Проект №8. Уровень 3 — «Поймай крота»<span class="summary-subtitle">Задание 30 октября · запись и скриншоты 28 октября 2026</span></span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель и задачи</h4>
+          <p>Собрать и запрограммировать электронную игру «Поймай крота» в Tinkercad на базе Arduino UNO. Подключить кнопки, светодиоды, пьезодинамик и LCD 16×2; реализовать случайный выбор активного светодиода, обработку нажатий, подсчёт правильных ответов и ошибок и вывод результата на дисплей.</p>
+          <h4>Компоненты фактической сборки по отчёту</h4>
+          <ul>
+            <li>Arduino UNO — 1 шт.; макетная плата — 1 шт.</li>
+            <li>Кнопки — 4 шт.; светодиоды — 5 шт. (4 игровых и 1 зелёный индикатор включения).</li>
+            <li>Резисторы 220 Ом — 5 шт.; потенциометр 10 кОм — 1 шт. для контрастности LCD.</li>
+            <li>Обычный LCD 16×2 с параллельным подключением — 1 шт.; пьезодинамик — 1 шт.; провода.</li>
+          </ul>
+          <h4>Таблица подключений по отчёту</h4>
+          <table class="detail-table"><thead><tr><th>Элемент</th><th>Вывод Arduino</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>Зелёный индикатор</td><td>D7</td><td>Горит при работе устройства</td></tr>
+            <tr><td>Четыре игровых LED</td><td>D6, D5, D4, D3</td><td>Показывают активного «крота»</td></tr>
+            <tr><td>Кнопки 1–4</td><td>D8, D9, D10, D11</td><td>INPUT_PULLUP; нажатие соединяет вход с GND</td></tr>
+            <tr><td>Пьезодинамик</td><td>D12 и GND</td><td>Звуковое сопровождение</td></tr>
+            <tr><td>LCD RS / E</td><td>A0 / A1</td><td>Управляющие сигналы дисплея</td></tr>
+            <tr><td>LCD D4–D7</td><td>A2–A5</td><td>Передача данных в 4-битном режиме</td></tr>
+            <tr><td>VO LCD</td><td>Средний вывод потенциометра</td><td>Настройка контрастности</td></tr>
+          </tbody></table>
+          <div class="video-note">Различие между заданием и фактическим отчётом: в исходном перечне преподавателя указаны четыре светодиода и четыре резистора 10 кОм. В отчёте о выполнении зафиксированы пять светодиодов, LCD 16×2, потенциометр контрастности и внутренние подтягивающие резисторы INPUT_PULLUP для кнопок.</div>
+          <h4>Алгоритм игры</h4>
+          <ol>
+            <li>После запуска выводится CATCH THE MOLE и GET READY!, включается зелёный индикатор.</li>
+            <li>Arduino случайным образом выбирает один из четырёх игровых светодиодов.</li>
+            <li>Игрок нажимает соответствующую кнопку; кнопки работают как INPUT_PULLUP.</li>
+            <li>При правильном нажатии увеличивается PTS, при неправильном — MISS.</li>
+            <li>Звучит сигнал, LCD обновляет счёт, затем выбирается следующий «крот».</li>
+            <li>После 10 очков выводится YOU WIN! и игра начинается заново.</li>
+          </ol>
+          <details class="code-details"><summary>Показать основные фрагменты скетча</summary><pre class="code-block">#include &lt;LiquidCrystal.h&gt;
+LiquidCrystal lcd(A0, A1, A2, A3, A4, A5);
+
+const byte greenLed = 7;
+const byte leds[4] = {6, 5, 4, 3};
+const byte buttons[4] = {8, 9, 10, 11};
+const byte buzzer = 12;
+
+int score = 0;
+int misses = 0;
+int mole = -1;
+
+void newMole() {
+  allOff();
+  int next = random(0, 4);
+  if (next == mole) next = (next + random(1, 4)) % 4;
+  mole = next;
+  digitalWrite(leds[mole], HIGH);
+  showScore();
+}
+
+// В setup(): кнопки INPUT_PULLUP, игровые LED OUTPUT,
+// LCD.begin(16, 2), randomSeed(micros()).
+// В loop(): определяется новое нажатие; при совпадении
+// индекса кнопки и mole увеличивается score, иначе misses.
+// При score >= 10 выводится YOU WIN!.</pre></details>
+          <h4>Фотографии, схема и результат симуляции</h4>
+          <div class="project-gallery">
+            <a href="photos/mole_1.jpg" onclick="openPhoto('photos/mole_1.jpg','Функциональная схема подключения Поймай крота');return false;"><img src="photos/mole_1.jpg" loading="lazy" alt="Функциональная схема подключения Поймай крота"><span>Функциональная схема подключения</span></a>
+            <a href="photos/mole_2.jpg" onclick="openPhoto('photos/mole_2.jpg','Скриншот результата игры Поймай крота');return false;"><img src="photos/mole_2.jpg" loading="lazy" alt="Скриншот результата игры Поймай крота"><span>Симуляция: PTS 2, MISS 6</span></a>
+            <a href="photos/mole_video_frame.jpg" onclick="openPhoto('photos/mole_video_frame.jpg','Кадр физической демонстрации Поймай крота');return false;"><img src="photos/mole_video_frame.jpg" loading="lazy" alt="Кадр физической демонстрации Поймай крота"><span>Кадр видеозаписи</span></a>
+          </div>
+          <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-mole')">Смотреть видеодемонстрацию</button></div>
+        </div>
+      </details>
+
+      <details class="project-detail-card" id="details-telegraph">
+        <summary>
+          <span>Проект №10. «Световой телеграф на матрице 8×8 MAX7219»<span class="summary-subtitle">6 ноября 2026</span></span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель работы</h4>
+          <p>Собрать устройство, которое принимает нажатия одной кнопки как точки и тире азбуки Морзе, воспроизводит сигнал пьезодинамиком и после паузы расшифровывает последовательность в букву, отображая её на матрице 8×8.</p>
+          <h4>Оборудование</h4>
+          <ul>
+            <li>Arduino UNO — 1 шт.; макетная плата — 1 шт.</li>
+            <li>Светодиодная матрица 8×8 с драйвером MAX7219 — 1 шт.</li>
+            <li>Кнопка — 1 шт.; пьезодинамик — 1 шт.; соединительные провода.</li>
+          </ul>
+          <h4>Таблица подключения</h4>
+          <table class="detail-table"><thead><tr><th>Элемент</th><th>Arduino</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>MAX7219 DIN</td><td>D11</td><td>Передача данных</td></tr>
+            <tr><td>MAX7219 CLK</td><td>D13</td><td>Тактовый сигнал</td></tr>
+            <tr><td>MAX7219 CS</td><td>D4</td><td>Выбор модуля</td></tr>
+            <tr><td>MAX7219 VCC / GND</td><td>5V / GND</td><td>Питание и общий провод</td></tr>
+            <tr><td>Кнопка</td><td>D5 + GND</td><td>Ввод точки или тире (INPUT_PULLUP)</td></tr>
+            <tr><td>Пьезодинамик</td><td>D6 + GND</td><td>Звуковой сигнал</td></tr>
+          </tbody></table>
+          <h4>Принцип работы и алгоритм</h4>
+          <ol>
+            <li>Кнопка работает в режиме INPUT_PULLUP: отпущена — HIGH, нажата — LOW.</li>
+            <li>Короткое нажатие менее 250 мс формирует точку «.», длительное нажатие от 250 мс — тире «-».</li>
+            <li>Во время нажатия включается пьезодинамик, введённые символы отображаются на матрице.</li>
+            <li>После паузы 800 мс программа сравнивает последовательность с таблицей азбуки Морзе A–Z.</li>
+            <li>При правильной комбинации на матрице появляется буква; при ошибке звучит короткий сигнал.</li>
+            <li>После 3 секунд бездействия матрица очищается.</li>
+          </ol>
+          <details class="code-details"><summary>Показать ключевые параметры скетча</summary><pre class="code-block">#include &lt;LedControl.h&gt;
+const byte BTN_PIN = 5;
+const byte BUZZ_PIN = 6;
+const byte MATRIX_DIN = 11;
+const byte MATRIX_CLK = 13;
+const byte MATRIX_CS = 4;
+
+const unsigned long DASH_MS = 250;
+const unsigned long LETTER_GAP_MS = 800;
+const unsigned long CLEAR_MS = 3000;
+const unsigned long DEBOUNCE_MS = 25;
+
+LedControl matrix(MATRIX_DIN, MATRIX_CLK, MATRIX_CS, 1);
+// Короткое удержание: точка. Длинное удержание: тире.
+// После паузы sequence сверяется с массивом MORSE[26].
+// Найденная буква отображается на матрице MAX7219.</pre></details>
+          <h4>Фото схемы и собранной модели</h4>
+          <div class="project-gallery">
+            <a href="photos/telegraph_1.jpg" onclick="openPhoto('photos/telegraph_1.jpg','Схема подключения светового телеграфа');return false;"><img src="photos/telegraph_1.jpg" loading="lazy" alt="Схема подключения светового телеграфа"><span>Схема подключения</span></a>
+            <a href="photos/telegraph_2.jpg" onclick="openPhoto('photos/telegraph_2.jpg','Собранный проект светового телеграфа');return false;"><img src="photos/telegraph_2.jpg" loading="lazy" alt="Собранный проект светового телеграфа"><span>Собранная модель Circuit Designer</span></a>
+            <a href="photos/telegraph_video_frame.jpg" onclick="openPhoto('photos/telegraph_video_frame.jpg','Кадр физической демонстрации светового телеграфа');return false;"><img src="photos/telegraph_video_frame.jpg" loading="lazy" alt="Кадр физической демонстрации светового телеграфа"><span>Кадр видеозаписи</span></a>
+          </div>
+          <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-telegraph')">Смотреть видеодемонстрацию</button></div>
+        </div>
+      </details>
+
+      <details class="project-detail-card" id="details-firewater">
+        <summary>
+          <span>Проект №9. Уровень 4 — «Огонь, вода, земля»<span class="summary-subtitle">11 ноября 2026 · изменено 18 ноября</span></span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель работы</h4>
+          <p>Собрать и проверить электронную схему на базе Arduino UNO с двумя кнопками и двумя RGB-светодиодами, а также написать программу, реагирующую на нажатия и управляющую цветами светодиодов.</p>
+          <h4>Компоненты по заданию</h4>
+          <ul>
+            <li>Arduino UNO — 1 шт.; макетная плата — 1 шт.; соединительные провода.</li>
+            <li>RGB-светодиоды с общим катодом — 2 шт.</li>
+            <li>Резисторы 220 Ом — 6 шт. (по одному на каждый цветовой канал).</li>
+            <li>Резисторы 10 кОм — 2 шт.; кнопки — 2 шт.</li>
+          </ul>
+          <h4>Распределение выводов</h4>
+          <table class="detail-table"><thead><tr><th>Элемент</th><th>Назначение</th><th>Пин Arduino</th></tr></thead><tbody>
+            <tr><td>RGB 1</td><td>Красный / зелёный / синий каналы</td><td>D3 / D5 / D6</td></tr>
+            <tr><td>RGB 2</td><td>Красный / зелёный / синий каналы</td><td>D9 / D10 / D11</td></tr>
+            <tr><td>Кнопка 1</td><td>Управление игроком 1</td><td>D2</td></tr>
+            <tr><td>Кнопка 2</td><td>Управление игроком 2</td><td>D4</td></tr>
+            <tr><td>Общие катоды RGB</td><td>Общий провод</td><td>GND</td></tr>
+          </tbody></table>
+          <h4>Принцип работы программы</h4>
+          <ol>
+            <li>Кнопки настраиваются как INPUT_PULLUP, каналы RGB — как OUTPUT.</li>
+            <li>Функция RGB_control(player, R, G, B) задаёт значения трёх цветовых каналов выбранного светодиода.</li>
+            <li>При нажатии кнопки 1 первый RGB загорается красным, второй выключается, счётчик p1 увеличивается.</li>
+            <li>При нажатии кнопки 2 второй RGB загорается синим, первый выключается, счётчик p2 увеличивается.</li>
+            <li>Задержка 300 мс уменьшает слишком быстрое повторное срабатывание.</li>
+          </ol>
+          <details class="code-details"><summary>Показать скетч проекта</summary><pre class="code-block">const int BUTTON1 = 2;
+const int BUTTON2 = 4;
+
+const int RED_PLAYER1 = 3;
+const int GREEN_PLAYER1 = 5;
+const int BLUE_PLAYER1 = 6;
+
+const int RED_PLAYER2 = 9;
+const int GREEN_PLAYER2 = 10;
+const int BLUE_PLAYER2 = 11;
+
+int p1 = 0;
+int p2 = 0;
+
+void RGB_control(int player, int R, int G, int B) {
+  if (player == 1) {
+    analogWrite(RED_PLAYER1, R);
+    analogWrite(GREEN_PLAYER1, G);
+    analogWrite(BLUE_PLAYER1, B);
+  }
+  if (player == 2) {
+    analogWrite(RED_PLAYER2, R);
+    analogWrite(GREEN_PLAYER2, G);
+    analogWrite(BLUE_PLAYER2, B);
+  }
+}
+
+void setup() {
+  pinMode(BUTTON1, INPUT_PULLUP);
+  pinMode(BUTTON2, INPUT_PULLUP);
+  pinMode(RED_PLAYER1, OUTPUT);
+  pinMode(GREEN_PLAYER1, OUTPUT);
+  pinMode(BLUE_PLAYER1, OUTPUT);
+  pinMode(RED_PLAYER2, OUTPUT);
+  pinMode(GREEN_PLAYER2, OUTPUT);
+  pinMode(BLUE_PLAYER2, OUTPUT);
+  RGB_control(1, 0, 0, 0);
+  RGB_control(2, 0, 0, 0);
+}
+
+void loop() {
+  if (digitalRead(BUTTON1) == LOW) {
+    p1++;
+    RGB_control(1, 255, 0, 0);
+    RGB_control(2, 0, 0, 0);
+    delay(300);
+  }
+  if (digitalRead(BUTTON2) == LOW) {
+    p2++;
+    RGB_control(2, 0, 0, 255);
+    RGB_control(1, 0, 0, 0);
+    delay(300);
+  }
+}</pre></details>
+          <h4>Фотографии схемы</h4>
+          <div class="project-gallery">
+            <a href="photos/firewater_1.jpg" onclick="openPhoto('photos/firewater_1.jpg','Схема проекта Огонь, вода, земля');return false;"><img src="photos/firewater_1.jpg" loading="lazy" alt="Схема проекта Огонь, вода, земля"><span>Собранная схема Circuit Designer</span></a>
+            <a href="photos/firewater_video_frame.jpg" onclick="openPhoto('photos/firewater_video_frame.jpg','Кадр демонстрации проекта Огонь, вода, земля');return false;"><img src="photos/firewater_video_frame.jpg" loading="lazy" alt="Кадр демонстрации проекта Огонь, вода, земля"><span>Кадр видеозаписи RGB-светодиодов</span></a>
+          </div>
+          <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-firewater')">Смотреть видеодемонстрацию</button></div>
+        </div>
+      </details>
+
+      <details class="project-detail-card" id="details-brightness">
+        <summary>
+          <span>Практическая работа №2.1 — «Управление яркостью светодиода»<span class="summary-subtitle">27 ноября 2026</span></span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель и задачи</h4>
+          <p>Изучить управление яркостью светодиода с помощью двух кнопок на Arduino UNO и функции analogWrite(). Собрать схему, подключить кнопки через подтягивающие резисторы, подключить светодиод к PWM-выходу через резистор и написать программу изменения яркости.</p>
+          <h4>Компоненты</h4>
+          <ul>
+            <li>Arduino UNO — 1 шт.; светодиод — 1 шт.; кнопки — 2 шт.</li>
+            <li>Резистор 220 Ом — 1 шт. для ограничения тока светодиода.</li>
+            <li>Резисторы 10 кОм — 2 шт. для подтяжки входов кнопок к GND.</li>
+            <li>Макетная плата и соединительные провода — 1 комплект.</li>
+          </ul>
+          <h4>Подключение</h4>
+          <table class="detail-table"><thead><tr><th>Вывод Arduino</th><th>Элемент</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>D12</td><td>Кнопка 1</td><td>Увеличение яркости</td></tr>
+            <tr><td>D10</td><td>Кнопка 2</td><td>Уменьшение яркости</td></tr>
+            <tr><td>D11 (PWM)</td><td>Светодиод через 220 Ом</td><td>Управление яркостью</td></tr>
+          </tbody></table>
+          <h4>Алгоритм</h4>
+          <ol>
+            <li>Начальное значение переменной level равно 0.</li>
+            <li>Кнопка D12 увеличивает level на единицу, но не выше 255.</li>
+            <li>Кнопка D10 уменьшает level на единицу, но не ниже 0.</li>
+            <li>analogWrite(11, level) передаёт значение PWM на светодиод.</li>
+            <li>Задержка 10 мс сглаживает обработку циклов.</li>
+          </ol>
+          <h4>Фотографии и схемы</h4>
+          <div class="project-gallery">
+            <a href="photos/brightness_1.jpg" onclick="openPhoto('photos/brightness_1.jpg','Модель схемы управления яркостью');return false;"><img src="photos/brightness_1.jpg" loading="lazy" alt="Модель схемы управления яркостью"><span>Модель схемы в симуляторе</span></a>
+            <a href="photos/brightness_2.jpg" onclick="openPhoto('photos/brightness_2.jpg','Принципиальная схема регулировки яркости');return false;"><img src="photos/brightness_2.jpg" loading="lazy" alt="Принципиальная схема регулировки яркости"><span>Принципиальная схема</span></a>
+            <a href="photos/brightness_physical_frame.jpg" onclick="openPhoto('photos/brightness_physical_frame.jpg','Кадр физической сборки регулировки яркости');return false;"><img src="photos/brightness_physical_frame.jpg" loading="lazy" alt="Кадр физической сборки регулировки яркости"><span>Кадр физической сборки</span></a>
+            <a href="photos/brightness_simulation_frame.jpg" onclick="openPhoto('photos/brightness_simulation_frame.jpg','Кадр симуляции регулировки яркости');return false;"><img src="photos/brightness_simulation_frame.jpg" loading="lazy" alt="Кадр симуляции регулировки яркости"><span>Кадр симуляции</span></a>
+          </div>
+          <div class="project-actions"><button class="open-work" onclick="openWork('work21')">Открыть полный разбор работы №2.1</button><button class="open-video" onclick="openVideoFromProject('archive-brightness-physical')">Физическая сборка</button><button class="open-video" onclick="openVideoFromProject('archive-brightness-simulation')">Симуляция</button></div>
+        </div>
+      </details>
+    </section>
 
     <div class="empty-message" id="emptyMessage">
       По вашему запросу ничего не найдено.
@@ -1045,6 +1638,23 @@ button, input { font: inherit; }
         </div>
       </div>
       <div class="video-note">В списке одновременно отображаются только названия работ. Видеопроигрыватель один: при выборе другой записи в нём заменяется ролик.</div>
+    </section>
+
+    <section class="project-details-section" id="materialsSection">
+      <div class="section-title">
+        <h2>Учебные материалы и справочник компонентов</h2>
+        <p>Краткие пояснения по темам, использованным в проектах</p>
+      </div>
+      <div class="materials-grid">
+        <article class="material-card"><h3>Arduino UNO и микроконтроллер</h3><p>Arduino UNO принимает сигналы от кнопок и аналоговых регуляторов, обрабатывает их по скетчу и управляет внешними компонентами через цифровые, аналоговые и PWM-выводы. setup() выполняется при запуске один раз, loop() повторяется постоянно.</p></article>
+        <article class="material-card"><h3>Потенциометр и analogRead()</h3><p>Потенциометр изменяет напряжение на среднем выводе. analogRead() считывает его с аналогового входа. В проектах «Мольберт» значения A0 и A1 переводятся в координаты от 0 до 7 для матрицы 8×8.</p></article>
+        <article class="material-card"><h3>ШИМ и analogWrite()</h3><p>Широтно-импульсная модуляция изменяет долю времени, когда цифровой сигнал находится в HIGH. Значение 0 соответствует выключенному выходу, 255 — максимальному уровню. В работе №2.1 используется вывод D11.</p></article>
+        <article class="material-card"><h3>Сдвиговый регистр 74HC595</h3><p>Регистр принимает последовательные биты и предоставляет восемь параллельных выходов. В проекте «Мольберт» для него применяются DATA D11, LATCH D12 и CLOCK D13. Это решение относится к фактической схеме Tinkercad.</p></article>
+        <article class="material-card"><h3>Матрица MAX7219 и азбука Морзе</h3><p>Модуль MAX7219 управляет матрицей 8×8 через линии DIN, CLK и CS. В проекте «Световой телеграф» короткое нажатие записывается как точка, длительное — как тире, а затем последовательность сопоставляется с таблицей Морзе.</p></article>
+        <article class="material-card"><h3>Кнопки и INPUT_PULLUP</h3><p>При INPUT_PULLUP вход в отпущенном состоянии имеет HIGH, а при нажатии кнопка соединяет вход с GND и получается LOW. В проекте «Поймай крота» и «Огонь, вода, земля» используется именно такая логика. Для проекта «Пинг-Понг» отчёт описывает внешний подтягивающий резистор и активный HIGH.</p></article>
+        <article class="material-card"><h3>RGB-светодиод</h3><p>RGB-светодиод содержит три цветовых канала — красный, зелёный и синий. Для каждого канала используется собственный резистор. В проекте «Огонь, вода, земля» применены два RGB-светодиода с общим катодом, подключённым к GND.</p></article>
+        <article class="material-card"><h3>LCD 16×2 и пьезодинамик</h3><p>LCD 16×2 отображает текст и игровые счётчики. В проектах «Пинг-Понг» описан I²C-дисплей на A4/A5, а в отчёте «Поймай крота» — параллельный 4-битный режим. Пьезодинамик создаёт звуковую обратную связь для игровых и телеграфных проектов.</p></article>
+      </div>
     </section>
 
   </div>
@@ -1410,10 +2020,11 @@ void loop() {
         процесса выполнения задания и итогового результата.
       </p>
 
-      <div class="image-placeholder">
-        <div class="big-icon">📷</div>
-        <h3>Фотографии пока не добавлены</h3>
-        <p>После получения фотографий они будут размещены здесь.</p>
+      <div class="project-gallery">
+        <a href="photos/brightness_1.jpg" onclick="openPhoto('photos/brightness_1.jpg','Схема управления яркостью в симуляторе');return false;"><img src="photos/brightness_1.jpg" loading="lazy" alt="Схема управления яркостью в симуляторе"><span>Модель схемы</span></a>
+        <a href="photos/brightness_2.jpg" onclick="openPhoto('photos/brightness_2.jpg','Принципиальная схема управления яркостью');return false;"><img src="photos/brightness_2.jpg" loading="lazy" alt="Принципиальная схема управления яркостью"><span>Принципиальная схема</span></a>
+        <a href="photos/brightness_physical_frame.jpg" onclick="openPhoto('photos/brightness_physical_frame.jpg','Физическая сборка управления яркостью');return false;"><img src="photos/brightness_physical_frame.jpg" loading="lazy" alt="Физическая сборка управления яркостью"><span>Физическая сборка</span></a>
+        <a href="photos/brightness_simulation_frame.jpg" onclick="openPhoto('photos/brightness_simulation_frame.jpg','Симуляция управления яркостью');return false;"><img src="photos/brightness_simulation_frame.jpg" loading="lazy" alt="Симуляция управления яркостью"><span>Симуляция</span></a>
       </div>
     </section>
 
@@ -1440,6 +2051,11 @@ void loop() {
 
   </div>
 
+  <div class="photo-modal" id="photoModal" onclick="closePhoto()">
+    <button type="button" onclick="closePhoto();event.stopPropagation()">Закрыть ✕</button>
+    <img id="photoModalImage" src="" alt="Увеличенное фото проекта" onclick="event.stopPropagation()">
+  </div>
+
   <footer class="footer">
     Arduino Practice Journal · Калинин Р. · РПО-254 · 2026
   </footer>
@@ -1448,6 +2064,44 @@ void loop() {
 </div>
 
 <script>
+function openProjectDetails(id) {
+  showHome();
+  const item = document.getElementById(id);
+  if (!item) return;
+  item.open = true;
+  setTimeout(() => item.scrollIntoView({behavior: "smooth", block: "start"}), 60);
+}
+
+function openVideoFromProject(id) {
+  showHome();
+  const button = document.getElementById(id);
+  setTimeout(() => {
+    document.getElementById("videoArchive").scrollIntoView({behavior: "smooth", block: "start"});
+    if (button) playArchiveVideo(button);
+  }, 80);
+}
+
+function openPhoto(src, alt) {
+  const modal = document.getElementById("photoModal");
+  const img = document.getElementById("photoModalImage");
+  img.src = src;
+  img.alt = alt || "Фотография проекта";
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closePhoto() {
+  const modal = document.getElementById("photoModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  document.getElementById("photoModalImage").src = "";
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closePhoto();
+});
+
 function playArchiveVideo(button) {
   const player = document.getElementById("archiveVideoPlayer");
   const source = button.dataset.src;
