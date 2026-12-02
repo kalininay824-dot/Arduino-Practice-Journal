@@ -546,26 +546,73 @@ button, input { font: inherit; }
   margin-top: 42px;
   scroll-margin-top: 24px;
 }
-.video-archive-grid {
+.video-library {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
   gap: 18px;
+  align-items: start;
 }
-.video-item {
+.video-playlist {
+  display: grid;
+  gap: 9px;
+}
+.video-choice {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 14px;
+  transition: .2s;
+}
+.video-choice:hover {
+  border-color: var(--accent2);
+  background: #18243a;
+}
+.video-choice.active {
+  border-color: var(--accent);
+  background: #143129;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.video-choice strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.video-choice small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 11px;
+}
+.video-viewer {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 20px;
-  min-width: 0;
-  scroll-margin-top: 24px;
+  border-radius: 16px;
+  padding: 18px;
 }
-.video-item h3 { margin: 8px 0 10px; font-size: 17px; }
-.video-item p, .video-item li {
+.video-viewer-empty {
+  min-height: 280px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed #40516e;
+  border-radius: 12px;
+  padding: 25px;
+}
+.video-viewer-empty .big-icon { font-size: 42px; margin-bottom: 10px; }
+.video-viewer h3 { margin: 5px 0 8px; }
+.video-viewer p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.65;
 }
-.video-item ul { padding-left: 19px; }
+.video-viewer[hidden], #archiveVideoDisplay[hidden] { display: none !important; }
 .video-date {
   display: inline-block;
   color: var(--accent);
@@ -601,7 +648,8 @@ button, input { font: inherit; }
   color: #c2cee3;
 }
 @media (max-width: 800px) {
-  .video-archive-grid { grid-template-columns: 1fr; }
+  .video-library { grid-template-columns: 1fr; }
+  .video-playlist { grid-template-columns: 1fr; }
 }
 .footer {
   border-top: 1px solid var(--border);
@@ -889,104 +937,114 @@ button, input { font: inherit; }
       По вашему запросу ничего не найдено.
     </div>
 
-    <!-- VIDEO ARCHIVE: all practical work recordings -->
+    <!-- VIDEO ARCHIVE: one player, selectable videos -->
     <section class="video-archive-section" id="videoArchive">
       <div class="section-title">
         <h2>Видеотека практических работ</h2>
-        <p>7 записей · 6 практических проектов</p>
+        <p>Выберите одну запись — откроется только выбранное видео</p>
       </div>
-      <div class="video-archive-grid">
 
-        <article class="video-item" id="archive-molbert">
-          <span class="video-date">16 октября · запись 21 октября 2026</span>
-          <h3>Проект №4. Мольберт</h3>
-          <p><strong>Цель:</strong> создать электронный мольберт на Arduino UNO и изучить управление координатами светящейся точки на матрице 8×8 двумя потенциометрами.</p>
-          <p><strong>Состав:</strong> Arduino UNO, светодиодная матрица 8×8, два потенциометра, регистр 74HC595 по схеме Tinkercad, макетная плата и соединительные провода.</p>
-          <p><strong>Принцип работы:</strong> два потенциометра задают положение точки по горизонтали и вертикали; управляющая логика передаёт состояние на матрицу через сдвиговый регистр.</p>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/01_Molbert_2026-10-21.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/01_Molbert_2026-10-21.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
-        </article>
+      <div class="video-library">
+        <div class="video-playlist" aria-label="Список видеозаписей">
+          <button class="video-choice" id="archive-molbert"
+            data-src="videos/videos/01_Molbert_2026-10-21.mp4"
+            data-title="Проект №4. Мольберт"
+            data-date="Запись от 21 октября 2026 года"
+            data-description="Электронный мольберт на Arduino UNO. Два потенциометра задают координаты светящейся точки на матрице 8×8; схема использует регистр 74HC595 по предоставленной модели Tinkercad."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">21 октября 2026</span>
+            <strong>Проект №4 — Мольберт</strong>
+            <small>Матрица 8×8 · два потенциометра</small>
+          </button>
 
-        <article class="video-item" id="archive-pingpong">
-          <span class="video-date">23 октября 2026</span>
-          <h3>Проект. Уровень 4 — Пинг-Понг</h3>
-          <p><strong>Цель:</strong> создать игру «Пинг-Понг» для двух игроков на Arduino UNO.</p>
-          <p><strong>Состав:</strong> Arduino UNO, макетная плата, 6 светодиодов, 6 резисторов 220 Ом, 2 резистора 10 кОм, 2 кнопки, пьезодинамик и соединительные провода.</p>
-          <p><strong>Принцип работы:</strong> светодиоды отображают положение мяча. Игрок должен нажать кнопку, когда мяч оказывается в его красной зоне. Успешный удар меняет направление и ускоряет движение; при промахе очко получает соперник.</p>
-          <p><strong>Основные выводы по заданному скетчу:</strong> кнопки подключены к D2 и D13, пьезодинамик — к D12, светодиоды — к D6–D11. Для отсчёта времени используется millis().</p>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/02_Ping-Pong_2026-10-23.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/02_Ping-Pong_2026-10-23.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
-        </article>
+          <button class="video-choice" id="archive-pingpong"
+            data-src="videos/videos/02_Ping-Pong_2026-10-23.mp4"
+            data-title="Проект. Уровень 4 — Пинг-Понг"
+            data-date="Запись от 23 октября 2026 года"
+            data-description="Игра для двух игроков. Светодиоды показывают положение мяча, кнопки используются для отражения удара в нужной зоне, а пьезодинамик подаёт звуковой сигнал при промахе."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">23 октября 2026</span>
+            <strong>Проект — Пинг-Понг</strong>
+            <small>Два игрока · светодиоды · кнопки · пьезодинамик</small>
+          </button>
 
-        <article class="video-item" id="archive-mole">
-          <span class="video-date">Задание: 30 октября · видеозапись: 28 октября 2026</span>
-          <h3>Проект №8. Уровень 3 — Поймай крота</h3>
-          <p><strong>Цель:</strong> собрать и запрограммировать электронную игру «Поймай крота» в Tinkercad на базе Arduino UNO.</p>
-          <p><strong>Состав по отчёту о выполнении:</strong> Arduino UNO, макетная плата, 4 игровые кнопки, 4 игровых светодиода и зелёный индикатор, резисторы 220 Ом, пьезодинамик, LCD 16×2 и потенциометр контрастности.</p>
-          <p><strong>Принцип работы:</strong> программа случайно выбирает один из четырёх светодиодов. Игрок нажимает соответствующую кнопку; правильные ответы и промахи учитываются отдельно, результат выводится на LCD, звуковые сигналы сопровождают действия.</p>
-          <div class="video-note">Примечание: в задании преподавателя перечислены 4 светодиода и резисторы 10 кОм для кнопок. В отчёте о фактической сборке описаны LCD 16×2, потенциометр и пятый зелёный индикатор; кнопки использованы с INPUT_PULLUP. Это различие сохранено по материалам отчёта.</div>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/03_Poymai_krota_2026-10-28.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/03_Poymai_krota_2026-10-28.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
-        </article>
+          <button class="video-choice" id="archive-mole"
+            data-src="videos/videos/03_Poymai_krota_2026-10-28.mp4"
+            data-title="Проект №8. Уровень 3 — Поймай крота"
+            data-date="Запись от 28 октября 2026 года · задание от 30 октября"
+            data-description="Игра на Arduino UNO с четырьмя игровыми кнопками и светодиодами. Программа случайно выбирает активный светодиод, проверяет нажатие, считает очки и промахи, выводит результат на LCD 16×2 и использует звуковую обратную связь."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">28 октября 2026</span>
+            <strong>Проект №8 — Поймай крота</strong>
+            <small>Четыре кнопки · LCD 16×2 · звуковой сигнал</small>
+          </button>
 
-        <article class="video-item" id="archive-telegraph">
-          <span class="video-date">6 ноября 2026</span>
-          <h3>Проект №10. Световой телеграф на матрице 8×8 MAX7219</h3>
-          <p><strong>Цель:</strong> передавать буквы азбукой Морзе с помощью одной кнопки, воспроизводить звуковой сигнал и отображать расшифрованную букву на светодиодной матрице.</p>
-          <p><strong>Состав:</strong> Arduino UNO, макетная плата, кнопка, пьезодинамик, матрица 8×8 MAX7219 и джамперные провода.</p>
-          <p><strong>Принцип работы по отчёту:</strong> короткое нажатие длительностью менее 250 мс считается точкой, длительное — тире. После паузы программа сопоставляет последовательность с таблицей Морзе и выводит букву на матрицу.</p>
-          <p><strong>Подключения из отчёта:</strong> DIN — D11, CLK — D13, CS — D4, кнопка — D5, пьезодинамик — D6.</p>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/04_Svetovoy_telegraph_MAX7219_2026-11-06.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/04_Svetovoy_telegraph_MAX7219_2026-11-06.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
-        </article>
+          <button class="video-choice" id="archive-telegraph"
+            data-src="videos/videos/04_Svetovoy_telegraph_MAX7219_2026-11-06.mp4"
+            data-title="Проект №10. Световой телеграф MAX7219"
+            data-date="6 ноября 2026 года"
+            data-description="Устройство принимает точки и тире азбуки Морзе с одной кнопки, воспроизводит звуковой сигнал пьезодинамиком и после паузы отображает расшифрованную букву на матрице 8×8 с драйвером MAX7219."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">6 ноября 2026</span>
+            <strong>Проект №10 — Световой телеграф</strong>
+            <small>Матрица 8×8 MAX7219 · азбука Морзе</small>
+          </button>
 
-        <article class="video-item" id="archive-firewater">
-          <span class="video-date">11 ноября 2026</span>
-          <h3>Проект №9. Огонь, вода, земля</h3>
-          <p><strong>Цель:</strong> собрать схему на Arduino UNO с двумя кнопками и двумя RGB-светодиодами и написать программу реакции на действия игроков.</p>
-          <p><strong>Состав по заданию:</strong> Arduino UNO, макетная плата, 2 RGB-светодиода с общим катодом, 6 резисторов 220 Ом, 2 резистора 10 кОм, 2 кнопки и соединительные провода.</p>
-          <p><strong>Реализация по отчёту:</strong> кнопки подключены к D2 и D4. Каналы первого RGB используют D3, D5 и D6; второго — D9, D10 и D11. Нажатие первой кнопки включает красный цвет первого RGB, второй — синий цвет второго RGB.</p>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/05_Ogon_voda_zemlya_2026-11-11.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/05_Ogon_voda_zemlya_2026-11-11.mp4" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
-        </article>
+          <button class="video-choice" id="archive-firewater"
+            data-src="videos/videos/05_Ogon_voda_zemlya_2026-11-11.mp4"
+            data-title="Проект №9. Огонь, вода, земля"
+            data-date="11 ноября 2026 года"
+            data-description="Схема на Arduino UNO с двумя кнопками и двумя RGB-светодиодами с общим катодом. Кнопки управляют цветовой индикацией двух игроков; каналы RGB подключены через токоограничивающие резисторы."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">11 ноября 2026</span>
+            <strong>Проект №9 — Огонь, вода, земля</strong>
+            <small>Два RGB-светодиода · две кнопки</small>
+          </button>
 
-        <article class="video-item" id="archive-brightness">
-          <span class="video-date">27 ноября 2026</span>
-          <h3>Практическая работа №2.1. Управление яркостью светодиода</h3>
-          <p><strong>Цель:</strong> изучить управление яркостью светодиода двумя кнопками на Arduino UNO с помощью функции analogWrite() и широтно-импульсной модуляции (ШИМ).</p>
-          <p><strong>Состав по отчёту:</strong> Arduino UNO, светодиод, 2 кнопки, резистор 220 Ом, 2 резистора 10 кОм, макетная плата и провода.</p>
-          <p><strong>Алгоритм:</strong> кнопка D12 увеличивает переменную level, кнопка D10 уменьшает её. Значение ограничивается диапазоном 0–255 и передаётся на PWM-вывод D11.</p>
-          <h4>Видео 1. Физическая сборка схемы</h4>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" target="_blank" rel="noopener">Открыть видео физической сборки</a>
-          <h4>Видео 2. Проверка схемы в симуляции</h4>
-          <video class="video-player" controls preload="metadata" playsinline>
-            <source src="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение MP4.
-          </video>
-          <a class="video-file-link" href="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" target="_blank" rel="noopener">Открыть видео симуляции</a>
-        </article>
+          <button class="video-choice" id="archive-brightness-physical"
+            data-src="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4"
+            data-title="Практическая работа №2.1 — Физическая сборка"
+            data-date="27 ноября 2026 года"
+            data-description="Видеозапись физической сборки схемы управления яркостью светодиода с помощью двух кнопок и Arduino UNO."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">27 ноября 2026</span>
+            <strong>Работа №2.1 — Физическая сборка</strong>
+            <small>Управление яркостью светодиода</small>
+          </button>
 
+          <button class="video-choice" id="archive-brightness-simulation"
+            data-src="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4"
+            data-title="Практическая работа №2.1 — Проверка в симуляции"
+            data-date="27 ноября 2026 года"
+            data-description="Запись проверки программы управления яркостью светодиода в симуляции. Значение яркости регулируется кнопками и передаётся на вывод D11 функцией analogWrite()."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">27 ноября 2026</span>
+            <strong>Работа №2.1 — Симуляция</strong>
+            <small>Проверка изменения яркости в Tinkercad</small>
+          </button>
+        </div>
+
+        <div class="video-viewer">
+          <div class="video-viewer-empty" id="archiveVideoEmpty">
+            <div>
+              <div class="big-icon">🎬</div>
+              <strong>Видео ещё не выбрано</strong>
+              <p>Нажмите на название работы слева. Здесь появится только выбранный ролик.</p>
+            </div>
+          </div>
+
+          <div id="archiveVideoDisplay" hidden>
+            <span class="video-date" id="archiveVideoDate"></span>
+            <h3 id="archiveVideoTitle">Выбранное видео</h3>
+            <p id="archiveVideoDescription"></p>
+            <video class="video-player" id="archiveVideoPlayer" controls preload="none" playsinline>
+              Ваш браузер не поддерживает воспроизведение MP4.
+            </video>
+            <a class="video-file-link" id="archiveVideoLink" href="#" target="_blank" rel="noopener">Открыть видео отдельным файлом</a>
+          </div>
+        </div>
       </div>
-      <div class="video-note">Видео хранятся в репозитории журнала. Для воспроизведения нажмите кнопку запуска в проигрывателе. Если ролик не запускается, используйте ссылку «Открыть видео отдельным файлом».</div>
+      <div class="video-note">В списке одновременно отображаются только названия работ. Видеопроигрыватель один: при выборе другой записи в нём заменяется ролик.</div>
     </section>
 
   </div>
@@ -1368,18 +1426,16 @@ void loop() {
         светодиода и реакцию системы на нажатие кнопок.
       </p>
 
-      <h3>Физическая сборка схемы</h3>
-      <video class="video-player" controls preload="metadata" playsinline>
+      <h3>Выберите запись для просмотра</h3>
+      <div class="detail-tabs" style="margin:12px 0">
+        <button class="detail-tab active" type="button" onclick="selectWork21Video('videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4','Физическая сборка схемы',this)">Физическая сборка</button>
+        <button class="detail-tab" type="button" onclick="selectWork21Video('videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4','Проверка в симуляции',this)">Симуляция</button>
+      </div>
+      <video class="video-player" id="work21VideoPlayer" controls preload="metadata" playsinline>
         <source src="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" type="video/mp4">
         Ваш браузер не поддерживает воспроизведение MP4.
       </video>
-      <a class="video-file-link" href="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" target="_blank" rel="noopener">Открыть видео физической сборки</a>
-      <h3>Проверка схемы в симуляции</h3>
-      <video class="video-player" controls preload="metadata" playsinline>
-        <source src="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" type="video/mp4">
-        Ваш браузер не поддерживает воспроизведение MP4.
-      </video>
-      <a class="video-file-link" href="videos/videos/07_Yarkost_LED_simulyaciya_2026-11-27.mp4" target="_blank" rel="noopener">Открыть видео симуляции</a>
+      <a class="video-file-link" id="work21VideoLink" href="videos/videos/06_Yarkost_LED_fizicheskaya_sborka.mp4" target="_blank" rel="noopener">Открыть выбранное видео отдельным файлом</a>
     </section>
 
   </div>
@@ -1392,6 +1448,51 @@ void loop() {
 </div>
 
 <script>
+function playArchiveVideo(button) {
+  const player = document.getElementById("archiveVideoPlayer");
+  const source = button.dataset.src;
+
+  document.querySelectorAll(".video-choice").forEach(item => {
+    item.classList.remove("active");
+  });
+  button.classList.add("active");
+
+  player.pause();
+  player.src = source;
+  player.load();
+
+  document.getElementById("archiveVideoDate").textContent = button.dataset.date;
+  document.getElementById("archiveVideoTitle").textContent = button.dataset.title;
+  document.getElementById("archiveVideoDescription").textContent = button.dataset.description;
+  document.getElementById("archiveVideoLink").href = source;
+
+  document.getElementById("archiveVideoEmpty").hidden = true;
+  document.getElementById("archiveVideoDisplay").hidden = false;
+
+  player.play().catch(() => {
+    // Если браузер запрещает автоматический запуск, пользователь нажмёт «Воспроизвести».
+  });
+}
+
+function selectWork21Video(source, title, button) {
+  const player = document.getElementById("work21VideoPlayer");
+  if (!player) return;
+
+  player.pause();
+  player.src = source;
+  player.load();
+  document.getElementById("work21VideoLink").href = source;
+
+  document.querySelectorAll("#video .detail-tab").forEach(item => {
+    item.classList.remove("active");
+  });
+  if (button) button.classList.add("active");
+
+  player.play().catch(() => {
+    // При запрете автозапуска видео можно запустить кнопкой в проигрывателе.
+  });
+}
+
 function showHome() {
   document.getElementById("homeView").style.display = "block";
   document.getElementById("detailView").style.display = "none";
