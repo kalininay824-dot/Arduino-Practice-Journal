@@ -999,25 +999,25 @@ button, input { font: inherit; }
     <section class="stats" id="statsSection">
       <div class="stat-card">
         <div class="stat-icon">📚</div>
-        <div class="stat-number" id="totalWorks">6</div>
+        <div class="stat-number" id="totalWorks">7</div>
         <div class="stat-label">Практических работ</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">✅</div>
-        <div class="stat-number">6</div>
+        <div class="stat-number">7</div>
         <div class="stat-label">Добавлено в журнал</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🎥</div>
-        <div class="stat-number">7</div>
+        <div class="stat-number">9</div>
         <div class="stat-label">Видео загружено</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🧩</div>
-        <div class="stat-number">6</div>
+        <div class="stat-number">7</div>
         <div class="stat-label">Проектов в журнале</div>
       </div>
     </section>
@@ -1105,6 +1105,26 @@ button, input { font: inherit; }
         <div class="work-card-bottom">
           <span class="work-status">● Материал добавлен</span>
           <button class="open-work" onclick="openWork('work21')">Открыть работу →</button>
+        </div>
+      </article>
+
+      <!-- PRACTICAL WORK 2.2: PARKING RADAR -->
+      <article class="work-card" data-search="2.2 парковочный радар парктроник hc-sr04 ультразвуковой датчик lcd i2c rgb зуммер расстояние">
+        <div class="work-card-top">
+          <div class="work-number">ПРАКТИЧЕСКАЯ РАБОТА №2.2 · 2 ДЕКАБРЯ 2026</div>
+          <h3>Парковочный радар — HC-SR04 + LCD</h3>
+          <p>Учебная модель автомобильного парктроника: измерение расстояния до препятствия, вывод показаний на LCD 16×2, цветовая и звуковая сигнализация.</p>
+          <div class="work-meta">
+            <span>Arduino Uno</span><span>HC-SR04</span><span>LCD I2C</span><span>RGB LED</span><span>Зуммер</span><span>Кнопка</span>
+          </div>
+        </div>
+        <div class="work-card-bottom">
+          <span class="work-status">● 4 изображения · 2 видео</span>
+          <div class="project-actions">
+            <button class="open-work" onclick="openProjectDetails('details-parking-radar')">Подробнее →</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-parking-simulation')">Симуляция</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-parking-physical')">Сборка</button>
+          </div>
         </div>
       </article>
 
@@ -1524,6 +1544,112 @@ void loop() {
           <div class="project-actions"><button class="open-work" onclick="openWork('work21')">Открыть полный разбор работы №2.1</button><button class="open-video" onclick="openVideoFromProject('archive-brightness-physical')">Физическая сборка</button><button class="open-video" onclick="openVideoFromProject('archive-brightness-simulation')">Симуляция</button></div>
         </div>
       </details>
+
+      <details class="project-detail-card" id="details-parking-radar">
+        <summary>
+          <span>Практическая работа №2.2 — «Парковочный радар» HC-SR04 + LCD
+            <span class="summary-subtitle">2 декабря 2026 · Tinkercad Circuits и физическая сборка</span>
+          </span>
+        </summary>
+        <div class="project-detail-body">
+          <h4>Цель работы</h4>
+          <p>Собрать и запрограммировать парковочный радар на базе Arduino UNO. Освоить работу с ультразвуковым дальномером HC-SR04, вывод расстояния на LCD 16×2 по интерфейсу I2C, управление RGB-светодиодом и пьезодинамиком в зависимости от расстояния до препятствия, а также реализовать опрос кнопки с программной защитой от дребезга.</p>
+
+          <h4>Задание</h4>
+          <p>Собрать парктроник — учебный аналог автомобильной системы помощи при парковке. При приближении препятствия устройство должно менять цветовую индикацию и частоту звукового предупреждения, а дисплей должен показывать измеренное расстояние. Кнопка переключает единицы измерения с сантиметров на дюймы и обратно.</p>
+
+          <h4>Используемые компоненты</h4>
+          <table class="detail-table"><thead><tr><th>Компонент</th><th>Количество</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>Arduino UNO</td><td>1</td><td>Основной микроконтроллер</td></tr>
+            <tr><td>HC-SR04</td><td>1</td><td>Измерение расстояния до препятствия</td></tr>
+            <tr><td>LCD 16×2 I2C (MCP23008 в модели)</td><td>1</td><td>Отображение расстояния и предупреждений</td></tr>
+            <tr><td>RGB-светодиод, общий катод</td><td>1</td><td>Индикация зоны приближения</td></tr>
+            <tr><td>Резисторы 220 Ом</td><td>3</td><td>Ограничение тока каналов RGB</td></tr>
+            <tr><td>Пьезодинамик / зуммер</td><td>1</td><td>Звуковое предупреждение</td></tr>
+            <tr><td>Тактовая кнопка</td><td>1</td><td>Переключение см / дюймы</td></tr>
+            <tr><td>Макетная плата и провода</td><td>Комплект</td><td>Монтаж схемы</td></tr>
+          </tbody></table>
+
+          <h4>Таблица идентификаторов и подключений</h4>
+          <table class="detail-table"><thead><tr><th>Элемент / идентификатор</th><th>Вывод Arduino UNO</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>HC-SR04 VCC / GND</td><td>5V / GND</td><td>Питание и общий провод датчика</td></tr>
+            <tr><td>PIN_TRIG</td><td>D7</td><td>Запуск ультразвукового импульса</td></tr>
+            <tr><td>PIN_ECHO</td><td>D6</td><td>Приём отражённого сигнала</td></tr>
+            <tr><td>PIN_RED</td><td>D11 (PWM)</td><td>Красный канал RGB через 220 Ом</td></tr>
+            <tr><td>PIN_GREEN</td><td>D10 (PWM)</td><td>Зелёный канал RGB через 220 Ом</td></tr>
+            <tr><td>PIN_BLUE</td><td>D9 (PWM)</td><td>Синий канал RGB через 220 Ом</td></tr>
+            <tr><td>Общий катод RGB</td><td>GND</td><td>Общий минус светодиода</td></tr>
+            <tr><td>PIN_BUZZER</td><td>D8</td><td>Пьезодинамик, tone() / noTone()</td></tr>
+            <tr><td>PIN_BUTTON</td><td>D2 + GND</td><td>Кнопка INPUT_PULLUP</td></tr>
+            <tr><td>LCD SDA / SCL</td><td>A4 / A5</td><td>Шина I2C</td></tr>
+            <tr><td>SENSOR_INTERVAL</td><td>200 мс</td><td>Период измерения</td></tr>
+            <tr><td>DEBOUNCE_DELAY</td><td>50 мс</td><td>Антидребезг кнопки</td></tr>
+            <tr><td>BLINK_INTERVAL</td><td>250 мс</td><td>Мигание STOP!</td></tr>
+          </tbody></table>
+
+          <h4>Алгоритм работы</h4>
+          <ol>
+            <li>При запуске настраиваются выводы TRIG, ECHO, RGB, зуммер и кнопка. Кнопка работает в режиме INPUT_PULLUP, дисплей инициализируется и включается подсветка.</li>
+            <li>Состояние кнопки считывается в основном цикле. Изменение принимается после стабильного интервала 50 мс. Подтверждённое нажатие меняет режим cm / in.</li>
+            <li>Каждые 200 мс программа выполняет серию из пяти измерений HC-SR04. Дистанция вычисляется по времени возврата эхо-сигнала: duration / 58.2; действительные значения усредняются.</li>
+            <li>RGB-индикатор выбирает цветовую зону. При большем расстоянии горит зелёный цвет, при приближении — жёлтый, оранжевый и красный.</li>
+            <li>На LCD отображается расстояние и шкала приближения. Если препятствие ближе 10 см, шкалу заменяет мигающее предупреждение STOP!.</li>
+            <li>Зуммер выключен на расстоянии от 100 см, подаёт импульсные сигналы в диапазоне 10–100 см и непрерывный сигнал при расстоянии менее 10 см.</li>
+          </ol>
+
+          <h4>Цветовые и звуковые режимы</h4>
+          <table class="detail-table"><thead><tr><th>Расстояние</th><th>RGB</th><th>Звуковое / экранное предупреждение</th></tr></thead><tbody>
+            <tr><td>Более 100 см</td><td>Зелёный</td><td>Звук выключен</td></tr>
+            <tr><td>50–100 см</td><td>Жёлтый</td><td>Короткие сигналы; при 100 см и выше звук выключен</td></tr>
+            <tr><td>20–50 см</td><td>Оранжевый</td><td>Сигналы учащаются</td></tr>
+            <tr><td>10–20 см</td><td>Красный</td><td>Частые сигналы</td></tr>
+            <tr><td>Менее 10 см</td><td>Красный</td><td>Непрерывный сигнал и мигающий STOP!</td></tr>
+          </tbody></table>
+
+          <h4>Программная реализация</h4>
+          <p>Для виртуального макета Tinkercad в предоставленном скетче используется библиотека <code>Adafruit_LiquidCrystal</code> и объект <code>Adafruit_LiquidCrystal lcd(0)</code> для LCD-модуля с MCP23008. Для физического LCD в отдельном PDF-варианте указана библиотека <code>LiquidCrystal_I2C</code> с адресом <code>0x27</code> и инициализацией <code>lcd.init(); lcd.backlight();</code>. Это разные программные варианты для разных адаптеров; библиотеки и команды инициализации нельзя смешивать без проверки модуля.</p>
+          <details class="code-details"><summary>Показать основу скетча Tinkercad</summary><pre class="code-block">#include &lt;Wire.h&gt;
+#include &lt;Adafruit_LiquidCrystal.h&gt;
+
+Adafruit_LiquidCrystal lcd(0);
+const int PIN_TRIG = 7;
+const int PIN_ECHO = 6;
+const int PIN_RED = 11;
+const int PIN_GREEN = 10;
+const int PIN_BLUE = 9;
+const int PIN_BUZZER = 8;
+const int PIN_BUTTON = 2;
+
+const unsigned long SENSOR_INTERVAL = 200;
+const unsigned long DEBOUNCE_DELAY = 50;
+const unsigned long BLINK_INTERVAL = 250;
+
+// Расстояние: среднее пяти валидных измерений HC-SR04
+// RGB: зелёный >100 см; жёлтый 50–100 см;
+// оранжевый 20–50 см; красный <20 см.
+// LCD: Dist + единица измерения; STOP! при <10 см.
+// Кнопка: переключение сантиметров и дюймов.
+// Зуммер: выкл. >=100 см; импульсы 10–100 см;
+// непрерывный сигнал <10 см.</pre></details>
+
+          <div class="video-note">Техническая особенность исходного скетча: расписание опроса и интервалов построено через millis(), однако pulseIn() синхронно ожидает эхо-сигнал и может блокировать выполнение до тайм-аута. Поэтому измерительная часть не является полностью неблокирующей.</div>
+
+          <h4>Фотографии, схемы и учебные материалы</h4>
+          <div class="project-gallery">
+            <a href="photos/parking_radar_principle.png" onclick="openPhoto('photos/parking_radar_principle.png','Принципиальная схема парковочного радара');return false;"><img src="photos/parking_radar_principle.png" loading="lazy" alt="Принципиальная схема парковочного радара"><span>Принципиальная схема</span></a>
+            <a href="photos/parking_radar_tinkercad.png" onclick="openPhoto('photos/parking_radar_tinkercad.png','Монтажная схема парковочного радара в Tinkercad');return false;"><img src="photos/parking_radar_tinkercad.png" loading="lazy" alt="Монтажная схема парковочного радара"><span>Собранная модель Tinkercad</span></a>
+            <a href="photos/parking_radar_simulation_result.jpg" onclick="openPhoto('photos/parking_radar_simulation_result.jpg','Результат симуляции парковочного радара');return false;"><img src="photos/parking_radar_simulation_result.jpg" loading="lazy" alt="Симуляция парковочного радара"><span>Кадр симуляции: расстояние 171,2 см</span></a>
+            <a href="photos/parking_radar_physical_build.jpg" onclick="openPhoto('photos/parking_radar_physical_build.jpg','Физическая сборка парковочного радара');return false;"><img src="photos/parking_radar_physical_build.jpg" loading="lazy" alt="Физическая сборка парковочного радара"><span>Физическая сборка на макетной плате</span></a>
+            <a href="photos/book_bozbala_lcd1602_p70.jpg" onclick="openPhoto('photos/book_bozbala_lcd1602_p70.jpg','BOZBALA: LCD 1602, страница 70');return false;"><img src="photos/book_bozbala_lcd1602_p70.jpg" loading="lazy" alt="BOZBALA LCD 1602 страница 70"><span>Учебник BOZBALA: LCD 1602, с. 70</span></a>
+            <a href="photos/book_bozbala_lcd1602_p71.jpg" onclick="openPhoto('photos/book_bozbala_lcd1602_p71.jpg','BOZBALA: LCD, страница 71');return false;"><img src="photos/book_bozbala_lcd1602_p71.jpg" loading="lazy" alt="BOZBALA LCD страница 71"><span>Учебник BOZBALA: LCD, с. 71</span></a>
+            <a href="photos/manual_pwm_p18.jpg" onclick="openPhoto('photos/manual_pwm_p18.jpg','Методичка: ШИМ, страница 18');return false;"><img src="photos/manual_pwm_p18.jpg" loading="lazy" alt="Методичка PWM страница 18"><span>Методичка: ШИМ, с. 18</span></a>
+          </div>
+          <div class="project-actions">
+            <button class="open-video" onclick="openVideoFromProject('archive-parking-simulation')">Смотреть симуляцию</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-parking-physical')">Смотреть физическую сборку</button>
+          </div>
+        </div>
+      </details>
     </section>
 
     <div class="empty-message" id="emptyMessage">
@@ -1614,6 +1740,28 @@ void loop() {
             <span class="video-date">27 ноября 2026</span>
             <strong>Работа №2.1 — Симуляция</strong>
             <small>Проверка изменения яркости в Tinkercad</small>
+          </button>
+
+          <button class="video-choice" id="archive-parking-simulation"
+            data-src="videos/videos/08_Parking_Radar_Tinkercad_2026-12-02.mp4"
+            data-title="Практическая работа №2.2 — Парковочный радар, симуляция Tinkercad"
+            data-date="2 декабря 2026 года · 40,8 секунды"
+            data-description="Запись виртуальной модели Tinkercad: Arduino UNO, ультразвуковой датчик HC-SR04, RGB-светодиод, зуммер и LCD 16×2. На дисплее отображается измеренная дистанция."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">2 декабря 2026</span>
+            <strong>Работа №2.2 — Симуляция Tinkercad</strong>
+            <small>HC-SR04 · LCD · измерение расстояния</small>
+          </button>
+
+          <button class="video-choice" id="archive-parking-physical"
+            data-src="videos/videos/09_Parking_Radar_Physical_2026-12-02.mp4"
+            data-title="Практическая работа №2.2 — Парковочный радар, физическая сборка"
+            data-date="2 декабря 2026 года · 25,5 секунды"
+            data-description="Видеозапись физической сборки парковочного радара на Arduino UNO с датчиком HC-SR04, макетной платой и LCD-дисплеем."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">2 декабря 2026</span>
+            <strong>Работа №2.2 — Физическая сборка</strong>
+            <small>Реальная плата · HC-SR04 · LCD</small>
           </button>
         </div>
 
