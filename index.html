@@ -1652,9 +1652,66 @@ const unsigned long BLINK_INTERVAL = 250;
       </details>
     </section>
 
+
+      <!-- PROJECT 2.4: BINARY DUEL -->
+      <article class="work-card" data-search="уп 2.4 бинарная схватка двоичная десятичная система 74hc595 lcd keypad">
+        <div class="work-card-top">
+          <div class="work-number">УП №2.4 · 9 ДЕКАБРЯ 2026</div>
+          <h3>Бинарная схватка</h3>
+          <p>Учебная игра: четыре светодиода показывают двоичное число, игрок переводит его в десятичную систему и вводит ответ с клавиатуры.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>74HC595</span><span>LCD 16×2</span><span>Keypad 4×4</span></div>
+        </div>
+        <div class="work-card-bottom">
+          <span class="work-status">● Отчёт и алгоритм добавлены</span>
+          <div class="project-actions">
+            <button class="open-work" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('binaryDuelDetails').open=true;">Подробнее →</button>
+          </div>
+        </div>
+      </article>
+
     <div class="empty-message" id="emptyMessage">
       По вашему запросу ничего не найдено.
     </div>
+
+
+    <section class="video-archive-section" id="binaryDuelDetails" style="margin-top:28px">
+      <details open style="background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px">
+        <summary style="cursor:pointer;font-size:20px;font-weight:800;color:var(--text)">УП №2.4 — Бинарная схватка: описание, правила и проверка</summary>
+        <p style="color:var(--muted);line-height:1.7">Цель — создать игру на Arduino Uno, которая случайно выбирает число от 1 до 15, отображает его четырьмя светодиодами в двоичном виде, а игрок вводит десятичный ответ с клавиатуры 4×4 и подтверждает его клавишей #.</p>
+        <h3>Правила игры</h3>
+        <ul style="color:var(--muted);line-height:1.8">
+          <li>Включённый светодиод означает 1, выключенный — 0.</li>
+          <li>Вес четырёх разрядов слева направо: 8, 4, 2 и 1.</li>
+          <li>Клавиши 0–9 вводят ответ; допускается до двух цифр.</li>
+          <li># подтверждает ответ; * очищает введённое значение.</li>
+          <li>Пьезодинамик воспроизводит мелодию победы или поражения.</li>
+        </ul>
+        <h3>Пример перевода</h3>
+        <div style="padding:14px;background:var(--panel2);border-radius:12px;font-family:'JetBrains Mono',monospace">
+          <div>Двоичное: 1 0 1 0</div><div>Веса:       8 4 2 1</div><div style="color:var(--accent);font-weight:700">8 + 0 + 2 + 0 = 10</div>
+          <div style="color:var(--accent)">1010₂ = 10₁₀</div>
+        </div>
+        <h3>Компоненты</h3>
+        <p style="color:var(--muted);line-height:1.7">Arduino Uno, макетная плата, 4 красных светодиода, 4 резистора 220 Ом, сдвиговый регистр 74HC595, пьезодинамик, LCD 16×2, потенциометр 10 кОм, мембранная клавиатура 4×4 и соединительные провода.</p>
+        <h3>Основные подключения из отчёта</h3>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;color:var(--muted)"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Узел</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Вывод Arduino</th></tr></thead><tbody>
+          <tr><td style="padding:8px">74HC595: DS / ST_CP / SH_CP</td><td>D13 / D12 / D11</td></tr>
+          <tr><td style="padding:8px">Пьезодинамик</td><td>D2</td></tr>
+          <tr><td style="padding:8px">Клавиатура: строки</td><td>D10, D9, D8, D7</td></tr>
+          <tr><td style="padding:8px">Клавиатура: столбцы</td><td>D6, D5, D4, D3</td></tr>
+          <tr><td style="padding:8px">LCD: RS, E, D4–D7</td><td>D1, A5, A4, A3, A2, A1</td></tr>
+        </tbody></table></div>
+        <p style="color:var(--yellow);line-height:1.6">Примечание: распиновка приведена по предоставленному отчёту 2.4. Перед сборкой проверьте порядок контактов конкретной клавиатуры и LCD. При RS на D1 (TX) Serial использовать нельзя.</p>
+        <h3>Видео вашей работы</h3>
+        <p style="color:var(--muted)">Выберите одну из ваших записей с компьютера — проигрыватель покажет только выбранное видео. Файл остаётся на вашем устройстве и не загружается на сайт.</p>
+        <input type="file" id="binaryDuelVideoFile" accept="video/mp4,video/*" style="max-width:100%;color:var(--muted)">
+        <video id="binaryDuelVideoPlayer" controls playsinline preload="metadata" style="display:none;width:100%;max-height:460px;margin-top:14px;border-radius:12px;background:#000"></video>
+        <p id="binaryDuelVideoName" style="color:var(--accent);font-size:13px"></p>
+        <h3>Проверочный пример</h3>
+        <p style="color:var(--muted)">Если светодиоды показывают 1010, правильный ответ — 10. После ввода 10 и нажатия # должна прозвучать мелодия победы. При неверном ответе — мелодия ошибки, затем начинается новый раунд.</p>
+        <p style="color:var(--muted);font-size:13px">Полный листинг программы, таблица двоичных значений и рисунки схемы включены в общий отчёт по практике.</p>
+      </details>
+    </section>
 
     <!-- VIDEO ARCHIVE: one player, selectable videos -->
     <section class="video-archive-section" id="videoArchive">
@@ -2249,6 +2306,26 @@ function closePhoto() {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closePhoto();
 });
+
+
+function setupBinaryDuelLocalVideo() {
+  const input = document.getElementById("binaryDuelVideoFile");
+  const player = document.getElementById("binaryDuelVideoPlayer");
+  const name = document.getElementById("binaryDuelVideoName");
+  if (!input || !player) return;
+  let currentUrl = null;
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (currentUrl) URL.revokeObjectURL(currentUrl);
+    currentUrl = URL.createObjectURL(file);
+    player.src = currentUrl;
+    player.style.display = "block";
+    name.textContent = "Выбрано видео: " + file.name;
+    player.load();
+  });
+}
+document.addEventListener("DOMContentLoaded", setupBinaryDuelLocalVideo);
 
 function playArchiveVideo(button) {
   const player = document.getElementById("archiveVideoPlayer");
