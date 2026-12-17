@@ -1790,7 +1790,7 @@ const unsigned long BLINK_INTERVAL = 250;
             <a href="photos/fsr_pressure_high_914.jpg" onclick="openPhoto('photos/fsr_pressure_high_914.jpg','Сильное нажатие FSR: 914');return false;"><img src="photos/fsr_pressure_high_914.jpg" loading="lazy" alt="Сильное нажатие FSR, 914"><span>Сильное нажатие — 914</span></a>
             <a href="photos/fsr_pressure_none_0.jpg" onclick="openPhoto('photos/fsr_pressure_none_0.jpg','Нет нажатия FSR: 0');return false;"><img src="photos/fsr_pressure_none_0.jpg" loading="lazy" alt="Нет нажатия FSR, 0"><span>Без нажатия — 0</span></a>
             <a href="photos/fsr_pressure_medium_360.jpg" onclick="openPhoto('photos/fsr_pressure_medium_360.jpg','Среднее нажатие FSR: 360');return false;"><img src="photos/fsr_pressure_medium_360.jpg" loading="lazy" alt="Среднее нажатие FSR, 360"><span>Среднее нажатие — 360</span></a>
-            <a href="photos/fsr_physical_frame.jpg" onclick="openPhoto('photos/fsr_physical_frame.jpg','Кадр физической сборки из видео');return false;"><img src="photos/fsr_physical_frame.jpg" loading="lazy" alt="Кадр физической сборки"><span>Физическая сборка — кадр видео</span></a>
+            <a href="photos/fsr_pump_on_supplemental.jpg" onclick="openPhoto('photos/fsr_pump_on_supplemental.jpg','Дополнительный ролик: LCD PUMP ON; отдельная схема');return false;"><img src="photos/fsr_pump_on_supplemental.jpg" loading="lazy" alt="Дополнительная схема с сообщением PUMP ON"><span>Доп. ролик — PUMP ON (отдельная схема)</span></a>
           </div>
           <details class="code-details"><summary>Показать полный скетч из твоего отчёта</summary>
             <pre class="code-block">#include &lt;Wire.h&gt;
@@ -2694,7 +2694,21 @@ function playArchiveVideo(button) {
     return;
   }
   const source = button.dataset.localUrl || button.dataset.src;
+  if (!source && button.dataset.localInput) {
+    const picker = document.getElementById(button.dataset.localInput);
+    if (picker) { picker.value = ""; picker.click(); }
+    return;
+  }
   if (!source) return;
+
+  player.onerror = null;
+  if (!button.dataset.localUrl && button.dataset.localInput) {
+    player.onerror = () => {
+      player.onerror = null;
+      const picker = document.getElementById(button.dataset.localInput);
+      if (picker && !button.dataset.localUrl) { picker.value = ""; picker.click(); }
+    };
+  }
 
   document.querySelectorAll(".video-choice").forEach(item => {
     item.classList.remove("active");
