@@ -1011,7 +1011,7 @@ button, input { font: inherit; }
 
       <div class="stat-card">
         <div class="stat-icon">🎥</div>
-        <div class="stat-number">11</div>
+        <div class="stat-number">12</div>
         <div class="stat-label">Видео загружено</div>
       </div>
 
@@ -1784,7 +1784,7 @@ const unsigned long BLINK_INTERVAL = 250;
             <tr><td>Среднее нажатие</td><td>360</td><td>Medium pressure</td><td>Оранжевый, прерывистый сигнал</td></tr>
             <tr><td>Сильное нажатие</td><td>914</td><td>HIGH PRESSURE!</td><td>Красный, непрерывный сигнал</td></tr>
           </tbody></table>
-          <div class="video-note">Материалы УП №2.3 разобраны по двум записям: «полная работа(1).mp4» — демонстрация Tinkercad (около 16 секунд), «video_20261211_143921(1).mp4» — физическая сборка (около 21 секунды). Чтобы проигрыватели на сайте заработали, загрузите эти файлы в папку <code>videos/videos/</code> под именами <code>10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4</code> и <code>11_FSR_Pressure_Control_Physical_2026-12-11.mp4</code> соответственно. После загрузки кнопки Tinkercad и «Физическая сборка» будут открывать по одному выбранному видео.</div>
+          <div class="video-note">Для УП №2.3 подготовлены две записи: симуляция Tinkercad (16,2 с) и физическая сборка (20,9 с). Файлы включены в комплект дополнительных материалов сайта: <code>10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4</code> и <code>11_FSR_Pressure_Control_Physical_2026-12-11.mp4</code>. После загрузки комплекта в репозиторий обе записи будут доступны по отдельности в видеотеке.</div>
           <h4>Фотографии из отчёта и видео</h4>
           <div class="project-gallery">
             <a href="photos/fsr_pressure_high_914.jpg" onclick="openPhoto('photos/fsr_pressure_high_914.jpg','Сильное нажатие FSR: 914');return false;"><img src="photos/fsr_pressure_high_914.jpg" loading="lazy" alt="Сильное нажатие FSR, 914"><span>Сильное нажатие — 914</span></a>
@@ -1960,7 +1960,7 @@ void updateDisplay(int value) {
       <!-- PROJECT 2.4: BINARY DUEL -->
       <article class="work-card" data-search="уп 2.4 бинарная схватка двоичная десятичная система 74hc595 lcd keypad">
         <div class="work-card-top">
-          <div class="work-number">УП №2.4 · 9 ДЕКАБРЯ 2026</div>
+          <div class="work-number">УП №2.4 · 9 ДЕКАБРЯ 2026 · 90/100</div>
           <h3>Бинарная схватка</h3>
           <p>Учебная игра: четыре светодиода показывают двоичное число, игрок переводит его в десятичную систему и вводит ответ с клавиатуры.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>74HC595</span><span>LCD 16×2</span><span>Keypad 4×4</span></div>
@@ -1969,6 +1969,7 @@ void updateDisplay(int value) {
           <span class="work-status">● Отчёт и алгоритм добавлены</span>
           <div class="project-actions">
             <button class="open-work" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('binaryDuelDetails').open=true;">Подробнее →</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-binary-duel')">Видео симуляции</button>
           </div>
         </div>
       </article>
@@ -2006,11 +2007,13 @@ void updateDisplay(int value) {
           <tr><td style="padding:8px">LCD: RS, E, D4–D7</td><td>D1, A5, A4, A3, A2, A1</td></tr>
         </tbody></table></div>
         <p style="color:var(--yellow);line-height:1.6">Примечание: распиновка приведена по предоставленному отчёту 2.4. Перед сборкой проверьте порядок контактов конкретной клавиатуры и LCD. При RS на D1 (TX) Serial использовать нельзя.</p>
-        <h3>Видео вашей работы</h3>
-        <p style="color:var(--muted)">Выберите одну из ваших записей с компьютера — проигрыватель покажет только выбранное видео. Файл остаётся на вашем устройстве и не загружается на сайт.</p>
-        <input type="file" id="binaryDuelVideoFile" accept="video/mp4,video/*" style="max-width:100%;color:var(--muted)">
-        <video id="binaryDuelVideoPlayer" controls playsinline preload="metadata" style="display:none;width:100%;max-height:460px;margin-top:14px;border-radius:12px;background:#000"></video>
-        <p id="binaryDuelVideoName" style="color:var(--accent);font-size:13px"></p>
+        <h3>Видеодемонстрация</h3>
+        <p style="color:var(--muted)">Запись показывает виртуальную сборку игры в Cirkit Designer: Arduino Uno, клавиатуру 4×4, LCD 16×2, светодиодную часть и сдвиговый регистр. Видео открывается в общей видеотеке — одновременно воспроизводится только один выбранный ролик.</p>
+        <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-binary-duel')">Открыть видео симуляции</button></div>
+        <h3>Фотография схемы из видеозаписи</h3>
+        <div class="project-gallery">
+          <a href="photos/binary_duel_cirkit.jpg" onclick="openPhoto('photos/binary_duel_cirkit.jpg','Виртуальная схема бинарной схватки в Cirkit Designer');return false;"><img src="photos/binary_duel_cirkit.jpg" loading="lazy" alt="Виртуальная схема бинарной схватки"><span>Схема игры — кадр видеозаписи</span></a>
+        </div>
         <h3>Проверочный пример</h3>
         <p style="color:var(--muted)">Если светодиоды показывают 1010, правильный ответ — 10. После ввода 10 и нажатия # должна прозвучать мелодия победы. При неверном ответе — мелодия ошибки, затем начинается новый раунд.</p>
         <p style="color:var(--muted);font-size:13px">Полный листинг программы, таблица двоичных значений и рисунки схемы включены в общий отчёт по практике.</p>
@@ -2145,6 +2148,17 @@ void updateDisplay(int value) {
             <strong>УП №2.3 — Физическая сборка</strong>
             <small>Реальный макет · Arduino Uno · LCD</small>
           </button>
+
+          <button class="video-choice" id="archive-binary-duel"
+            data-src="videos/videos/12_Binary_Duel_Cirkit_2026-12-09.mp4"
+            data-title="УП №2.4 — Бинарная схватка, виртуальная схема"
+            data-date="9 декабря 2026 года · 15,7 секунды"
+            data-description="Запись виртуальной схемы бинарной игры в Cirkit Designer: Arduino Uno, клавиатура 4×4, LCD 16×2, светодиоды, 74HC595 и пьезодинамик."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">9 декабря 2026</span>
+            <strong>УП №2.4 — Бинарная схватка</strong>
+            <small>Cirkit Designer · Keypad 4×4 · LCD · 74HC595</small>
+          </button>
         </div>
 
         <div class="video-viewer">
@@ -2167,7 +2181,7 @@ void updateDisplay(int value) {
           </div>
         </div>
       </div>
-      <div class="video-note">В списке одновременно отображаются только названия работ. Видеопроигрыватель один: при выборе другой записи в нём заменяется ролик.</div>
+      <div class="video-note">В списке одновременно отображаются только названия работ. Видеопроигрыватель один: при выборе другой записи в нём заменяется ролик. Дополнительные видео и фотографии включены в комплект материалов сайта; их нужно загрузить в корень репозитория вместе с этой страницей.</div>
     </section>
 
     <section class="project-details-section" id="materialsSection">
@@ -2176,6 +2190,7 @@ void updateDisplay(int value) {
         <p>Краткие пояснения по темам, использованным в проектах</p>
       </div>
       <div class="materials-grid">
+        <article class="material-card"><h3>Общий отчёт по учебной практике</h3><p>Единый отчёт по работам №2.1–2.4 с таблицами компонентов, схемами, скетчами, результатами проверки и иллюстрациями. <a href="docs/Общий_отчет_Калинин_РПО-254_2026_ПОЛНЫЙ.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Общий_отчет_Калинин_РПО-254_2026_ПОЛНЫЙ.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
         <article class="material-card"><h3>Arduino UNO и микроконтроллер</h3><p>Arduino UNO принимает сигналы от кнопок и аналоговых регуляторов, обрабатывает их по скетчу и управляет внешними компонентами через цифровые, аналоговые и PWM-выводы. setup() выполняется при запуске один раз, loop() повторяется постоянно.</p></article>
         <article class="material-card"><h3>Потенциометр и analogRead()</h3><p>Потенциометр изменяет напряжение на среднем выводе. analogRead() считывает его с аналогового входа. В проектах «Мольберт» значения A0 и A1 переводятся в координаты от 0 до 7 для матрицы 8×8.</p></article>
         <article class="material-card"><h3>ШИМ и analogWrite()</h3><p>Широтно-импульсная модуляция изменяет долю времени, когда цифровой сигнал находится в HIGH. Значение 0 соответствует выключенному выходу, 255 — максимальному уровню. В работе №2.1 используется вывод D11.</p></article>
