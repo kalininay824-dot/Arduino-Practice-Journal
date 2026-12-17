@@ -999,25 +999,25 @@ button, input { font: inherit; }
     <section class="stats" id="statsSection">
       <div class="stat-card">
         <div class="stat-icon">📚</div>
-        <div class="stat-number" id="totalWorks">7</div>
+        <div class="stat-number" id="totalWorks">10</div>
         <div class="stat-label">Практических работ</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">✅</div>
-        <div class="stat-number">8</div>
+        <div class="stat-number">10</div>
         <div class="stat-label">Добавлено в журнал</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🎥</div>
-        <div class="stat-number">9</div>
+        <div class="stat-number">11</div>
         <div class="stat-label">Видео загружено</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🧩</div>
-        <div class="stat-number">7</div>
+        <div class="stat-number">10</div>
         <div class="stat-label">Проектов в журнале</div>
       </div>
     </section>
@@ -1124,6 +1124,36 @@ button, input { font: inherit; }
             <button class="open-work" onclick="openProjectDetails('details-parking-radar')">Подробнее →</button>
             <button class="open-video" onclick="openVideoFromProject('archive-parking-simulation')">Симуляция</button>
             <button class="open-video" onclick="openVideoFromProject('archive-parking-physical')">Сборка</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card" data-search="электронный сейф пароль 1234 клавиатура 4x4 74hc595 lcd">
+        <div class="work-card-top">
+          <div class="work-number">ДОПОЛНИТЕЛЬНЫЙ ПРОЕКТ · ЭЛЕКТРОННЫЙ СЕЙФ</div>
+          <h3>Электронный сейф</h3>
+          <p>Парольная система доступа на Arduino UNO с клавиатурой 4×4, LCD 16×2, четырьмя светодиодами и звуковым подтверждением.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>Keypad 4×4</span><span>LCD 16×2</span><span>74HC595</span></div>
+        </div>
+        <div class="work-card-bottom">
+          <span class="work-status">● Пароль 1234 · блокировка после 3 ошибок</span>
+          <div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-electronic-safe')">Подробнее →</button></div>
+        </div>
+      </article>
+
+      <article class="work-card" data-search="уп 2.3 парковочный радар фактическая схема датчик силы FSR давление нажатие lcd rgb">
+        <div class="work-card-top">
+          <div class="work-number">УП №2.3 · 4 ДЕКАБРЯ 2026 · 2/100</div>
+          <h3>Парковочный радар — фактическая модель контроля силы нажатия</h3>
+          <p>В итоговой сборке HC-SR04 заменён датчиком силы FSR. Устройство измеряет нажатие, отображает значение на LCD и управляет RGB-индикацией и зуммером.</p>
+          <div class="work-meta"><span>Arduino Uno</span><span>FSR · A0</span><span>LCD I2C</span><span>RGB LED</span><span>Зуммер</span></div>
+        </div>
+        <div class="work-card-bottom">
+          <span class="work-status">● 3 тестовых состояния · 2 видео</span>
+          <div class="project-actions">
+            <button class="open-work" onclick="openProjectDetails('details-fsr-23')">Подробнее →</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-fsr-tinkercad')">Tinkercad</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-fsr-physical')">Физическая сборка</button>
           </div>
         </div>
       </article>
@@ -1653,6 +1683,280 @@ const unsigned long BLINK_INTERVAL = 250;
     </section>
 
 
+
+    <section class="project-details-section" id="safeAndFsrDetails">
+      <div class="section-title">
+        <h2>Дополнительные подробные работы</h2>
+        <p>Раскройте карточку, чтобы посмотреть состав, подключение, алгоритм и проверку</p>
+      </div>
+
+      <details class="project-detail-card" id="details-electronic-safe">
+        <summary><span>Проект «Электронный сейф» — парольная система доступа<span class="summary-subtitle">Отдельный проект, размещён перед работой №2.3</span></span></summary>
+        <div class="project-detail-body">
+          <h4>Цель проекта</h4>
+          <p>Создать электронную систему доступа: пользователь вводит пароль с мембранной клавиатуры 4×4, Arduino UNO сравнивает введённую последовательность с сохранённым паролем и отображает результат на LCD 16×2. Светодиодная индикация через 74HC595 и пьезодинамик сообщают о результате проверки.</p>
+          <h4>Компоненты и назначение</h4>
+          <ul>
+            <li>Arduino UNO — считывает клавиши и управляет устройством.</li>
+            <li>Мембранная клавиатура 4×4 — ввод пароля.</li>
+            <li>LCD 16×2 — подсказки, состояние доступа и сообщения об ошибке.</li>
+            <li>Потенциометр 10 кОм — регулировка контрастности LCD.</li>
+            <li>74HC595 — управление четырьмя светодиодами через три линии Arduino.</li>
+            <li>Четыре красных светодиода и резисторы 220 Ом — световая индикация.</li>
+            <li>Пьезодинамик — звуковое подтверждение или сигнал отказа.</li>
+          </ul>
+          <h4>Распиновка из отчёта</h4>
+          <table class="detail-table"><thead><tr><th>Узел</th><th>Контакты Arduino</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>Строки клавиатуры R1–R4</td><td>D2–D5</td><td>Сканирование строк</td></tr>
+            <tr><td>Столбцы клавиатуры C1–C4</td><td>D6–D9</td><td>Чтение нажатой клавиши</td></tr>
+            <tr><td>LCD RS, E, D4–D7</td><td>A0–A5</td><td>Параллельный 4-битный режим</td></tr>
+            <tr><td>Потенциометр</td><td>5V, GND, VO LCD</td><td>Регулировка контрастности</td></tr>
+            <tr><td>74HC595 DS, SHCP, STCP</td><td>D12, D11, D10</td><td>Передача и фиксация битов</td></tr>
+            <tr><td>Пьезодинамик</td><td>D13 / GND</td><td>Звуковой сигнал</td></tr>
+            <tr><td>Светодиоды</td><td>Q0–Q3 74HC595</td><td>Индикация через резисторы 220 Ом</td></tr>
+          </tbody></table>
+          <h4>Алгоритм и правила</h4>
+          <ol>
+            <li>После включения LCD показывает заставку и приглашение ENTER PASSWORD.</li>
+            <li>Введённые цифры добавляются в буфер, а на LCD вместо цифр отображаются символы *.</li>
+            <li>Клавиша # подтверждает ввод, клавиша * очищает строку.</li>
+            <li>Введённая строка сравнивается с паролем 1234.</li>
+            <li>При совпадении LCD сообщает об успешном доступе, светодиоды и зуммер воспроизводят сигнал подтверждения.</li>
+            <li>При ошибке выводится отказ. После трёх неверных попыток включается блокировка.</li>
+          </ol>
+          <h4>Фотография виртуальной схемы</h4>
+          <div class="project-gallery">
+            <a href="photos/electronic_safe_tinkercad.png" onclick="openPhoto('photos/electronic_safe_tinkercad.png','Виртуальная схема электронного сейфа в Cirkit Designer');return false;"><img src="photos/electronic_safe_tinkercad.png" loading="lazy" alt="Виртуальная схема электронного сейфа"><span>Схема электронного сейфа в Cirkit Designer</span></a>
+          </div>
+        </div>
+      </details>
+
+      <details class="project-detail-card" id="details-fsr-23">
+        <summary><span>УП №2.3 — «Парковочный радар»: фактическая модель контроля силы нажатия FSR<span class="summary-subtitle">4 декабря 2026 · Tinkercad и физическая сборка</span></span></summary>
+        <div class="project-detail-body">
+          <h4>Исходное задание и фактический результат</h4>
+          <p>В задании преподавателя требовалось собрать парковочный радар с ультразвуковым датчиком и LCD, приложить таблицу идентификаторов, скетч, рисованную и принципиальную схемы и изображение собранной модели Tinkercad. В представленной итоговой версии вместо HC-SR04 используется датчик силы FSR. Поэтому эта схема измеряет силу нажатия, а не расстояние до препятствия. Это отличие сохранено в отчёте и должно быть указано при защите.</p>
+          <h4>Цель фактически выполненной работы</h4>
+          <p>Освоить аналоговое считывание FSR на A0, отображение значения и состояния на LCD 16×2 по I2C, управление RGB-светодиодом и пьезозуммером, а также обработку кнопки с программной защитой от дребезга.</p>
+          <h4>Компоненты</h4>
+          <table class="detail-table"><thead><tr><th>Компонент</th><th>Количество</th><th>Назначение</th></tr></thead><tbody>
+            <tr><td>Arduino Uno</td><td>1</td><td>Обработка показаний и управление индикацией</td></tr>
+            <tr><td>Датчик силы FSR</td><td>1</td><td>Изменяет сопротивление при нажатии</td></tr>
+            <tr><td>Резистор 10 кОм</td><td>1</td><td>Делитель напряжения для входа A0</td></tr>
+            <tr><td>RGB-светодиод, общий катод</td><td>1</td><td>Цветовая индикация силы нажатия</td></tr>
+            <tr><td>Резисторы 220 Ом</td><td>3</td><td>Ограничение тока RGB-каналов</td></tr>
+            <tr><td>Пьезозуммер</td><td>1</td><td>Звуковое оповещение</td></tr>
+            <tr><td>Тактовая кнопка</td><td>1</td><td>Включение / выключение сигнализации</td></tr>
+            <tr><td>LCD 16×2 I2C</td><td>1</td><td>Вывод показаний и состояния</td></tr>
+            <tr><td>Макетная плата и провода</td><td>Комплект</td><td>Монтаж схемы</td></tr>
+          </tbody></table>
+          <h4>Таблица соединений по фактическому отчёту</h4>
+          <table class="detail-table"><thead><tr><th>Компонент / контакт</th><th>Пин Arduino</th><th>Примечание</th></tr></thead><tbody>
+            <tr><td>FSR, вывод 1</td><td>5V</td><td>Питание датчика</td></tr>
+            <tr><td>FSR, вывод 2</td><td>A0</td><td>Измерительный узел, связанный с резистором 10 кОм</td></tr>
+            <tr><td>Резистор 10 кОм, второй вывод</td><td>GND</td><td>Нижнее плечо делителя</td></tr>
+            <tr><td>RGB R</td><td>D11 через 220 Ом</td><td>Красный канал, общий катод к GND</td></tr>
+            <tr><td>RGB G</td><td>D10 через 220 Ом</td><td>Зелёный канал</td></tr>
+            <tr><td>RGB B</td><td>D9 через 220 Ом</td><td>Синий канал</td></tr>
+            <tr><td>Пьезозуммер + / −</td><td>D8 / GND</td><td>Сигнал tone()</td></tr>
+            <tr><td>Кнопка</td><td>D2 / GND</td><td>INPUT_PULLUP; нажатие — LOW</td></tr>
+            <tr><td>LCD VCC / GND</td><td>5V / GND</td><td>Питание</td></tr>
+            <tr><td>LCD SDA / SCL</td><td>A4 / A5</td><td>I2C, адрес 0x27</td></tr>
+          </tbody></table>
+          <h4>Алгоритм программы</h4>
+          <ol>
+            <li>В setup() настраиваются вход FSR, три PWM-канала RGB, зуммер и кнопка INPUT_PULLUP; дисплей LiquidCrystal_I2C инициализируется по адресу 0x27.</li>
+            <li>В loop() считывается analogRead(A0); значение передаётся в обработчики кнопки, RGB и зуммера.</li>
+            <li>Пороговые значения сравниваются с PRESS_LOW=80, PRESS_MEDIUM=350 и PRESS_HIGH=700.</li>
+            <li>LCD обновляется каждые 150 мс, Serial Monitor — каждые 300 мс.</li>
+            <li>Кнопка переключает alarmEnabled с антидребезгом 50 мс.</li>
+          </ol>
+          <h4>Пороговые значения и индикация</h4>
+          <table class="detail-table"><thead><tr><th>Значение A0</th><th>LCD</th><th>RGB</th><th>Зуммер</th></tr></thead><tbody>
+            <tr><td>0–79</td><td>No pressure</td><td>Зелёный</td><td>Выключен</td></tr>
+            <tr><td>80–349</td><td>Light pressure</td><td>Жёлтый</td><td>Выключен</td></tr>
+            <tr><td>350–699</td><td>Medium pressure</td><td>Оранжевый</td><td>Прерывистый сигнал</td></tr>
+            <tr><td>700–1023</td><td>HIGH PRESSURE!</td><td>Красный</td><td>Непрерывный сигнал</td></tr>
+          </tbody></table>
+          <h4>Проверка по отчёту и видеозаписи</h4>
+          <table class="detail-table"><thead><tr><th>Режим</th><th>Значение</th><th>LCD</th><th>Реакция по скетчу</th></tr></thead><tbody>
+            <tr><td>Без нажатия</td><td>0</td><td>No pressure</td><td>Зелёный, звук выключен</td></tr>
+            <tr><td>Среднее нажатие</td><td>360</td><td>Medium pressure</td><td>Оранжевый, прерывистый сигнал</td></tr>
+            <tr><td>Сильное нажатие</td><td>914</td><td>HIGH PRESSURE!</td><td>Красный, непрерывный сигнал</td></tr>
+          </tbody></table>
+          <div class="video-note">Твой отчёт уточняет: предоставленная запись подтверждает числовые значения 0, 360 и 914 и изменение текста LCD. Цветовую и звуковую реакцию нужно проверять непосредственно в запущенной симуляции.</div>
+          <h4>Фотографии из отчёта и видео</h4>
+          <div class="project-gallery">
+            <a href="photos/fsr_pressure_high_914.jpg" onclick="openPhoto('photos/fsr_pressure_high_914.jpg','Сильное нажатие FSR: 914');return false;"><img src="photos/fsr_pressure_high_914.jpg" loading="lazy" alt="Сильное нажатие FSR, 914"><span>Сильное нажатие — 914</span></a>
+            <a href="photos/fsr_pressure_none_0.jpg" onclick="openPhoto('photos/fsr_pressure_none_0.jpg','Нет нажатия FSR: 0');return false;"><img src="photos/fsr_pressure_none_0.jpg" loading="lazy" alt="Нет нажатия FSR, 0"><span>Без нажатия — 0</span></a>
+            <a href="photos/fsr_pressure_medium_360.jpg" onclick="openPhoto('photos/fsr_pressure_medium_360.jpg','Среднее нажатие FSR: 360');return false;"><img src="photos/fsr_pressure_medium_360.jpg" loading="lazy" alt="Среднее нажатие FSR, 360"><span>Среднее нажатие — 360</span></a>
+            <a href="photos/fsr_physical_frame.jpg" onclick="openPhoto('photos/fsr_physical_frame.jpg','Кадр физической сборки из видео');return false;"><img src="photos/fsr_physical_frame.jpg" loading="lazy" alt="Кадр физической сборки"><span>Физическая сборка — кадр видео</span></a>
+          </div>
+          <details class="code-details"><summary>Показать полный скетч из твоего отчёта</summary>
+            <pre class="code-block">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+const int FORCE_SENSOR = A0;
+const int RED_PIN = 11;
+const int GREEN_PIN = 10;
+const int BLUE_PIN = 9;
+const int BUZZER_PIN = 8;
+const int BUTTON_PIN = 2;
+
+const int PRESS_LOW = 80;
+const int PRESS_MEDIUM = 350;
+const int PRESS_HIGH = 700;
+
+unsigned long lastButtonTime = 0;
+unsigned long lastDisplayTime = 0;
+unsigned long lastBeepTime = 0;
+const unsigned long DEBOUNCE_TIME = 50;
+const unsigned long DISPLAY_INTERVAL = 150;
+
+bool alarmEnabled = true;
+bool lastButtonState = HIGH;
+bool stableButtonState = HIGH;
+bool buzzerState = false;
+int pressureValue = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(FORCE_SENSOR, INPUT);
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("PRESSURE SENSOR");
+  lcd.setCursor(0, 1);
+  lcd.print("System Ready");
+  setRGB(0);
+  noTone(BUZZER_PIN);
+  delay(1000);
+  lcd.clear();
+  Serial.println("SYSTEM STARTED");
+}
+
+void loop() {
+  unsigned long now = millis();
+  pressureValue = analogRead(FORCE_SENSOR);
+  handleButton(now);
+  setRGB(pressureValue);
+  handleBuzzer(now, pressureValue);
+
+  if (now - lastDisplayTime >= DISPLAY_INTERVAL) {
+    lastDisplayTime = now;
+    updateDisplay(pressureValue);
+  }
+
+  static unsigned long lastSerialTime = 0;
+  if (now - lastSerialTime >= 300) {
+    lastSerialTime = now;
+    Serial.print("Pressure: ");
+    Serial.println(pressureValue);
+  }
+}
+
+void setRGB(int value) {
+  if (value < PRESS_LOW) {
+    analogWrite(RED_PIN, 0);
+    analogWrite(GREEN_PIN, 255);
+    analogWrite(BLUE_PIN, 0);
+  } else if (value < PRESS_MEDIUM) {
+    analogWrite(RED_PIN, 255);
+    analogWrite(GREEN_PIN, 255);
+    analogWrite(BLUE_PIN, 0);
+  } else if (value < PRESS_HIGH) {
+    analogWrite(RED_PIN, 255);
+    analogWrite(GREEN_PIN, 100);
+    analogWrite(BLUE_PIN, 0);
+  } else {
+    analogWrite(RED_PIN, 255);
+    analogWrite(GREEN_PIN, 0);
+    analogWrite(BLUE_PIN, 0);
+  }
+}
+
+void handleButton(unsigned long now) {
+  bool reading = digitalRead(BUTTON_PIN);
+  if (reading != lastButtonState) lastButtonTime = now;
+
+  if (now - lastButtonTime >= DEBOUNCE_TIME) {
+    if (reading != stableButtonState) {
+      stableButtonState = reading;
+      if (stableButtonState == LOW) {
+        alarmEnabled = !alarmEnabled;
+        if (!alarmEnabled) {
+          noTone(BUZZER_PIN);
+          buzzerState = false;
+        }
+        Serial.println(alarmEnabled ? "ALARM ON" : "ALARM OFF");
+      }
+    }
+  }
+  lastButtonState = reading;
+}
+
+void handleBuzzer(unsigned long now, int value) {
+  if (!alarmEnabled || value < PRESS_MEDIUM) {
+    noTone(BUZZER_PIN);
+    buzzerState = false;
+    lastBeepTime = now;
+    return;
+  }
+  if (value >= PRESS_HIGH) {
+    if (!buzzerState) {
+      tone(BUZZER_PIN, 1000);
+      buzzerState = true;
+    }
+    return;
+  }
+  if (buzzerState) {
+    if (now - lastBeepTime >= 100) {
+      noTone(BUZZER_PIN);
+      buzzerState = false;
+      lastBeepTime = now;
+    }
+  } else if (now - lastBeepTime >= 400) {
+    tone(BUZZER_PIN, 1000);
+    buzzerState = true;
+    lastBeepTime = now;
+  }
+}
+
+void updateDisplay(int value) {
+  lcd.setCursor(0, 0);
+  lcd.print("Force: ");
+  lcd.print(value);
+  lcd.print("     ");
+  lcd.setCursor(0, 1);
+
+  if (!alarmEnabled) {
+    lcd.print("Alarm: OFF      ");
+  } else if (value < PRESS_LOW) {
+    lcd.print("No pressure     ");
+  } else if (value < PRESS_MEDIUM) {
+    lcd.print("Light pressure  ");
+  } else if (value < PRESS_HIGH) {
+    lcd.print("Medium pressure ");
+  } else {
+    lcd.print("HIGH PRESSURE!  ");
+  }
+}</pre>
+          </details>
+          <div class="project-actions">
+            <button class="open-video" onclick="openVideoFromProject('archive-fsr-tinkercad')">Смотреть Tinkercad</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-fsr-physical')">Смотреть физическую сборку</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
       <!-- PROJECT 2.4: BINARY DUEL -->
       <article class="work-card" data-search="уп 2.4 бинарная схватка двоичная десятичная система 74hc595 lcd keypad">
         <div class="work-card-top">
@@ -1819,6 +2123,27 @@ const unsigned long BLINK_INTERVAL = 250;
             <span class="video-date">2 декабря 2026</span>
             <strong>Работа №2.2 — Физическая сборка</strong>
             <small>Реальная плата · HC-SR04 · LCD</small>
+          </button>
+          <button class="video-choice" id="archive-fsr-tinkercad"
+            data-src="videos/videos/10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4"
+            data-title="УП №2.3 — Система контроля силы нажатия FSR, Tinkercad"
+            data-date="11 декабря 2026 года · 16,2 секунды"
+            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер; показаны состояния 0, 360 и 914."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">11 декабря 2026</span>
+            <strong>УП №2.3 — Tinkercad</strong>
+            <small>Симуляция · FSR · LCD</small>
+          </button>
+
+          <button class="video-choice" id="archive-fsr-physical"
+            data-src="videos/videos/11_FSR_Pressure_Control_Physical_2026-12-11.mp4"
+            data-title="УП №2.3 — Система контроля силы нажатия, физическая сборка"
+            data-date="11 декабря 2026 года · 20,9 секунды"
+            data-description="Короткая запись физического макета: Arduino, LCD 16×2, макетная плата и соединительные провода."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">11 декабря 2026</span>
+            <strong>УП №2.3 — Физическая сборка</strong>
+            <small>Реальный макет · Arduino Uno · LCD</small>
           </button>
         </div>
 
