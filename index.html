@@ -1011,8 +1011,8 @@ button, input { font: inherit; }
 
       <div class="stat-card">
         <div class="stat-icon">🎥</div>
-        <div class="stat-number">12</div>
-        <div class="stat-label">Видео загружено</div>
+        <div class="stat-number">7</div>
+        <div class="stat-label">Видео в репозитории</div>
       </div>
 
       <div class="stat-card">
@@ -1149,7 +1149,7 @@ button, input { font: inherit; }
           <div class="work-meta"><span>Arduino Uno</span><span>FSR · A0</span><span>LCD I2C</span><span>RGB LED</span><span>Зуммер</span></div>
         </div>
         <div class="work-card-bottom">
-          <span class="work-status">● 3 тестовых состояния · 2 видео</span>
+          <span class="work-status">● 3 тестовых состояния · 1 видео по FSR</span>
           <div class="project-actions">
             <button class="open-work" onclick="openProjectDetails('details-fsr-23')">Подробнее →</button>
             <button class="open-video" onclick="openVideoFromProject('archive-fsr-tinkercad')">Tinkercad</button>
@@ -1732,7 +1732,7 @@ const unsigned long BLINK_INTERVAL = 250;
       </details>
 
       <details class="project-detail-card" id="details-fsr-23">
-        <summary><span>УП №2.3 — «Парковочный радар»: фактическая модель контроля силы нажатия FSR<span class="summary-subtitle">4 декабря 2026 · Tinkercad и физическая сборка</span></span></summary>
+        <summary><span>УП №2.3 — «Парковочный радар»: фактическая модель контроля силы нажатия FSR<span class="summary-subtitle">4 декабря 2026 · модель FSR в Tinkercad и проверка видеоматериалов</span></span></summary>
         <div class="project-detail-body">
           <h4>Исходное задание и фактический результат</h4>
           <p>В задании преподавателя требовалось собрать парковочный радар с ультразвуковым датчиком и LCD, приложить таблицу идентификаторов, скетч, рисованную и принципиальную схемы и изображение собранной модели Tinkercad. В представленной итоговой версии вместо HC-SR04 используется датчик силы FSR. Поэтому эта схема измеряет силу нажатия, а не расстояние до препятствия. Это отличие сохранено в отчёте и должно быть указано при защите.</p>
@@ -1784,7 +1784,7 @@ const unsigned long BLINK_INTERVAL = 250;
             <tr><td>Среднее нажатие</td><td>360</td><td>Medium pressure</td><td>Оранжевый, прерывистый сигнал</td></tr>
             <tr><td>Сильное нажатие</td><td>914</td><td>HIGH PRESSURE!</td><td>Красный, непрерывный сигнал</td></tr>
           </tbody></table>
-          <div class="video-note">Для УП №2.3 подготовлены две записи: симуляция Tinkercad (16,2 с) и физическая сборка (20,9 с). Файлы включены в комплект дополнительных материалов сайта: <code>10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4</code> и <code>11_FSR_Pressure_Control_Physical_2026-12-11.mp4</code>. После загрузки комплекта в репозиторий обе записи будут доступны по отдельности в видеотеке.</div>
+          <div class="video-note">Для УП №2.3 подтверждена запись симуляции Tinkercad (16,2 с): на LCD видны состояние No pressure при значении 0 и режим HIGH PRESSURE! при высоких показаниях. Второй приложенный ролик показывает отдельную физическую схему с надписью PUMP ON; его связь с FSR-проектом не подтверждена, поэтому он вынесен в видеотеку как дополнительная демонстрация, а не как доказательство работы №2.3. Если MP4 ещё не загружен в репозиторий, нажмите соответствующую запись видеотеки и выберите файл с компьютера.</div>
           <h4>Фотографии из отчёта и видео</h4>
           <div class="project-gallery">
             <a href="photos/fsr_pressure_high_914.jpg" onclick="openPhoto('photos/fsr_pressure_high_914.jpg','Сильное нажатие FSR: 914');return false;"><img src="photos/fsr_pressure_high_914.jpg" loading="lazy" alt="Сильное нажатие FSR, 914"><span>Сильное нажатие — 914</span></a>
@@ -1951,7 +1951,7 @@ void updateDisplay(int value) {
           </details>
           <div class="project-actions">
             <button class="open-video" onclick="openVideoFromProject('archive-fsr-tinkercad')">Смотреть Tinkercad</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-fsr-physical')">Смотреть физическую сборку</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-fsr-physical')">Доп. видео LCD</button>
           </div>
         </div>
       </details>
@@ -2131,7 +2131,7 @@ void updateDisplay(int value) {
             data-src="videos/videos/10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4"
             data-title="УП №2.3 — Система контроля силы нажатия FSR, Tinkercad"
             data-date="11 декабря 2026 года · 16,2 секунды"
-            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер; показаны состояния 0, 360 и 914."
+            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер; на видеозаписи видны значение 0 и высокие значения в диапазоне 754–914." data-local-input="fsrTinkercadVideoInput"
             onclick="playArchiveVideo(this)">
             <span class="video-date">11 декабря 2026</span>
             <strong>УП №2.3 — Tinkercad</strong>
@@ -2139,14 +2139,15 @@ void updateDisplay(int value) {
           </button>
 
           <button class="video-choice" id="archive-fsr-physical"
-            data-src="videos/videos/11_FSR_Pressure_Control_Physical_2026-12-11.mp4"
-            data-title="УП №2.3 — Система контроля силы нажатия, физическая сборка"
+            data-src=""
+            data-title="Дополнительная физическая демонстрация — LCD: PUMP ON"
             data-date="11 декабря 2026 года · 20,9 секунды"
-            data-description="Короткая запись физического макета: Arduino, LCD 16×2, макетная плата и соединительные провода."
+            data-description="В этом ролике показан физический макет с LCD, на котором читается PUMP ON. Видео не показывает датчик FSR и сообщения Force / Pressure, поэтому не используется как подтверждение практической работы №2.3."
+            data-local-input="pumpOnDemoVideoInput"
             onclick="playArchiveVideo(this)">
             <span class="video-date">11 декабря 2026</span>
-            <strong>УП №2.3 — Физическая сборка</strong>
-            <small>Реальный макет · Arduino Uno · LCD</small>
+            <strong>Доп. видео — LCD: PUMP ON</strong>
+            <small>Физическая демонстрация · отдельная схема</small>
           </button>
 
           <button class="video-choice" id="archive-binary-duel"
@@ -2159,6 +2160,8 @@ void updateDisplay(int value) {
             <strong>УП №2.4 — Бинарная схватка</strong>
             <small>Cirkit Designer · Keypad 4×4 · LCD · 74HC595</small>
           </button>
+          <input id="fsrTinkercadVideoInput" type="file" accept="video/mp4,video/*" hidden onchange="playLocalArchiveVideo(this, 'archive-fsr-tinkercad')">
+          <input id="pumpOnDemoVideoInput" type="file" accept="video/mp4,video/*" hidden onchange="playLocalArchiveVideo(this, 'archive-fsr-physical')">
         </div>
 
         <div class="video-viewer">
@@ -2181,7 +2184,7 @@ void updateDisplay(int value) {
           </div>
         </div>
       </div>
-      <div class="video-note">В списке одновременно отображаются только названия работ. Видеопроигрыватель один: при выборе другой записи в нём заменяется ролик. Дополнительные видео и фотографии включены в комплект материалов сайта; их нужно загрузить в корень репозитория вместе с этой страницей.</div>
+      <div class="video-note">В списке одновременно отображаются названия записей, а видеопроигрыватель один. Для двух новых MP4 предусмотрен выбор файла с компьютера: это позволяет посмотреть запись даже до её публикации в репозитории. Чтобы ролик воспроизводился автоматически у всех посетителей сайта, MP4 нужно добавить в папку <code>videos/videos</code> репозитория.</div>
     </section>
 
     <section class="project-details-section" id="materialsSection">
@@ -2620,10 +2623,8 @@ function openProjectDetails(id) {
 function openVideoFromProject(id) {
   showHome();
   const button = document.getElementById(id);
-  setTimeout(() => {
-    document.getElementById("videoArchive").scrollIntoView({behavior: "smooth", block: "start"});
-    if (button) playArchiveVideo(button);
-  }, 80);
+  document.getElementById("videoArchive").scrollIntoView({behavior: "smooth", block: "start"});
+  if (button) playArchiveVideo(button);
 }
 
 function openPhoto(src, alt) {
@@ -2667,9 +2668,33 @@ function setupBinaryDuelLocalVideo() {
 }
 document.addEventListener("DOMContentLoaded", setupBinaryDuelLocalVideo);
 
+const localVideoObjectUrls = {};
+
+function playLocalArchiveVideo(input, buttonId) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("video/") && !/\.(mp4|webm|ogg)$/i.test(file.name)) {
+    alert("Выберите видеофайл MP4, WebM или OGG.");
+    input.value = "";
+    return;
+  }
+  const button = document.getElementById(buttonId);
+  if (!button) return;
+  if (localVideoObjectUrls[buttonId]) URL.revokeObjectURL(localVideoObjectUrls[buttonId]);
+  localVideoObjectUrls[buttonId] = URL.createObjectURL(file);
+  button.dataset.localUrl = localVideoObjectUrls[buttonId];
+  playArchiveVideo(button);
+}
+
 function playArchiveVideo(button) {
   const player = document.getElementById("archiveVideoPlayer");
-  const source = button.dataset.src;
+  if (button.dataset.localInput && !button.dataset.localUrl) {
+    const picker = document.getElementById(button.dataset.localInput);
+    if (picker) { picker.value = ""; picker.click(); }
+    return;
+  }
+  const source = button.dataset.localUrl || button.dataset.src;
+  if (!source) return;
 
   document.querySelectorAll(".video-choice").forEach(item => {
     item.classList.remove("active");
