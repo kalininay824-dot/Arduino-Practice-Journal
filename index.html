@@ -1019,6 +1019,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
     Материалы
   </div>
 
+  <div class="nav-label">МЕТОДИКА</div>
+  <div class="nav-item" onclick="showHome(); setTimeout(() => document.getElementById('methodologySection').scrollIntoView({behavior:'smooth'}), 60)">
+    <span class="nav-icon">🧭</span>
+    Методика выполнения
+  </div>
+
   <div class="nav-label">ИНФОРМАЦИЯ</div>
 
   <div class="nav-item" onclick="showHome()">
@@ -1233,10 +1239,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
           </div>
         </div>
         <div class="work-card-bottom">
-          <span class="work-status">● 4 изображения · 1 видео Tinkercad</span>
+          <span class="work-status">● 4 изображения · описание и схема</span>
           <div class="project-actions">
             <button class="open-work" onclick="openProjectDetails('details-parking-radar')">Подробнее о работе →</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-parking-radar-simulation')">Видео симуляции</button>
           </div>
         <button class="mark-complete" type="button" data-work-id="work-07" onclick="toggleWorkCompleted('work-07')">☆ В планах</button>
         </div>
@@ -1841,9 +1846,7 @@ const unsigned long BLINK_INTERVAL = 250;
             <li>При ошибке выводится отказ. После трёх неверных попыток включается блокировка.</li>
           </ol>
           <h4>Фотография виртуальной схемы</h4>
-          <div class="project-gallery">
-            <a href="photos/electronic_safe_tinkercad.png" onclick="openPhoto('photos/electronic_safe_tinkercad.png','Виртуальная схема электронного сейфа в Cirkit Designer');return false;"><img src="photos/electronic_safe_tinkercad.png" loading="lazy" alt="Виртуальная схема электронного сейфа"><span>Схема электронного сейфа в Cirkit Designer</span></a>
-          </div>
+          <div class="image-placeholder"><div class="big-icon">📷</div><h3>Фотография схемы пока не загружена</h3><p>Описание проекта и алгоритм работы доступны в этом разделе.</p></div>
         </div>
       </details>
 
@@ -2084,8 +2087,7 @@ void updateDisplay(int value) {
         <div class="work-card-bottom">
           <span class="work-status">● Отчёт и алгоритм добавлены</span>
           <div class="project-actions">
-            <button class="open-work" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('binaryDuelDetails').open=true;">Подробнее →</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-binary-duel')">Видео Cirkit</button>
+            <button class="open-work" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('binaryDuelDetails').open=true;">Подробнее и схема Cirkit →</button>
           </div>
         <button class="mark-complete" type="button" data-work-id="work-10" onclick="toggleWorkCompleted('work-10')">☆ В планах</button>
         </div>
@@ -2124,9 +2126,8 @@ void updateDisplay(int value) {
           <tr><td style="padding:8px">LCD: RS, E, D4–D7</td><td>D1, A5, A4, A3, A2, A1</td></tr>
         </tbody></table></div>
         <p style="color:var(--yellow);line-height:1.6">Примечание: распиновка приведена по предоставленному отчёту 2.4. Перед сборкой проверьте порядок контактов конкретной клавиатуры и LCD. При RS на D1 (TX) Serial использовать нельзя.</p>
-        <h3>Видеодемонстрация</h3>
-        <p style="color:var(--muted)">Запись показывает виртуальную сборку игры в Cirkit Designer: Arduino Uno, клавиатуру 4×4, LCD 16×2, светодиодную часть и сдвиговый регистр. Видео открывается в общей видеотеке — одновременно воспроизводится только один выбранный ролик.</p>
-        <div class="project-actions"><button class="open-video" onclick="openVideoFromProject('archive-binary-duel')">Открыть видео симуляции</button></div>
+        <h3>Видеоматериал</h3>
+        <p style="color:var(--muted)">В текущем архиве отдельная видеозапись бинарной схватки не загружена. Для демонстрации доступен снимок схемы Cirkit Designer ниже; описание алгоритма, распиновка и пример проверки приведены в этом разделе и в общем отчёте.</p>
         <h3>Фотография схемы из видеозаписи</h3>
         <div class="project-gallery">
           <a href="photos/binary_duel_cirkit.jpg" onclick="openPhoto('photos/binary_duel_cirkit.jpg','Виртуальная схема бинарной схватки в Cirkit Designer');return false;"><img src="photos/binary_duel_cirkit.jpg" loading="lazy" alt="Виртуальная схема бинарной схватки"><span>Схема игры — кадр видеозаписи</span></a>
@@ -2227,28 +2228,6 @@ void updateDisplay(int value) {
             <small>Проверка изменения яркости в Tinkercad</small>
           </button>
 
-          <button class="video-choice" id="archive-parking-radar-simulation"
-            data-src="videos/videos/08_Parking_Radar_Tinkercad_2026-12-02.mp4"
-            data-title="Практическая работа №2.2 — Парковочный радар HC-SR04, Tinkercad"
-            data-date="2 декабря 2026 года · запись симуляции"
-            data-description="Симуляция парковочного радара на Arduino Uno: ультразвуковой датчик HC-SR04 измеряет расстояние до препятствия, LCD показывает результат, RGB-светодиод и зуммер сигнализируют о приближении."
-            onclick="playArchiveVideo(this)">
-            <span class="video-date">2 декабря 2026</span>
-            <strong>Работа №2.2 — Парковочный радар</strong>
-            <small>HC-SR04 · LCD · RGB · зуммер · Tinkercad</small>
-          </button>
-
-          <button class="video-choice" id="archive-binary-duel"
-            data-src="videos/videos/12_Binary_Duel_Cirkit_2026-12-09.mp4"
-            data-title="Практическая работа №2.4 — Бинарная схватка, Cirkit Designer"
-            data-date="9 декабря 2026 года · 15,7 секунды"
-            data-description="Запись виртуальной схемы игры в Cirkit Designer: Arduino Uno, мембранная клавиатура 4×4, LCD 16×2, светодиодная часть и сдвиговый регистр."
-            onclick="playArchiveVideo(this)">
-            <span class="video-date">9 декабря 2026</span>
-            <strong>Работа №2.4 — Бинарная схватка</strong>
-            <small>Cirkit Designer · Keypad 4×4 · LCD 16×2</small>
-          </button>
-
           <button class="video-choice" id="archive-fsr-tinkercad"
             data-src="videos/videos/11_LCD_Pump_On_Supplemental_2026-12-11.mp4"
             data-title="УП №2.3 — Система контроля силы нажатия FSR, Tinkercad"
@@ -2301,8 +2280,20 @@ void updateDisplay(int value) {
         <h2>Учебные материалы и справочник компонентов</h2>
         <p>Краткие пояснения по темам, использованным в проектах</p>
       </div>
+      <div class="callout" id="methodologySection" style="margin:0 0 18px;padding:20px;background:var(--panel2);border:1px solid var(--border);border-radius:14px">
+        <h3 style="margin:0 0 10px;color:var(--accent)">Методика выполнения и просмотра практических работ</h3>
+        <ol style="margin:0;padding-left:22px;color:var(--muted);line-height:1.8">
+          <li>Откройте раздел «Практические работы» и выберите нужное задание по названию и дате.</li>
+          <li>Изучите цель, исходное задание, состав компонентов и таблицу соединений.</li>
+          <li>Перейдите к алгоритму и программному коду; сравните назначение переменных и выводов с таблицей подключений.</li>
+          <li>Откройте разделы «Схема» и «Фото», чтобы рассмотреть монтажную модель, принципиальную схему и материалы проекта.</li>
+          <li>В разделе «Видео работ» выберите одну запись. Используется один видеопроигрыватель: при выборе другого ролика предыдущий останавливается.</li>
+          <li>Сопоставьте результат с ожидаемым поведением из описания и отчёта. Отметку «Выполнено» можно использовать для личного учёта на этом устройстве.</li>
+        </ol>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:12px">Методика предназначена для изучения проекта и демонстрации преподавателю. Отметки прогресса сохраняются локально в браузере и не являются официальной ведомостью оценок.</p>
+      </div>
       <div class="materials-grid">
-        <article class="material-card"><h3>Общий отчёт по учебной практике</h3><p>Сводный отчёт по практике: цели, задания, компоненты, алгоритмы, результаты и перечень проектных работ. Откройте печатную версию и сохраните её в PDF через кнопку «Сохранить в PDF / Печать». <a href="docs/report.html" target="_blank" rel="noopener">Открыть общий отчёт</a></p></article>
+        <article class="material-card"><h3>Общий отчёт по учебной практике</h3><p>Сводный отчёт по практике, включая описание разработки электронного журнала после практической работы №2.4. <a href="docs/report.html" target="_blank" rel="noopener">Открыть общий отчёт</a></p></article>
         <article class="material-card"><h3>Практическая работа №2.3 — контроль силы нажатия</h3><p>Индивидуальный отчёт по системе на датчике FSR: состав компонентов, схема соединений, алгоритм, полный скетч и результаты проверки. <a href="docs/report.html" target="_blank" rel="noopener">Открыть раздел в общем отчёте</a></p></article>
         <article class="material-card"><h3>Arduino UNO и микроконтроллер</h3><p>Arduino UNO принимает сигналы от кнопок и аналоговых регуляторов, обрабатывает их по скетчу и управляет внешними компонентами через цифровые, аналоговые и PWM-выводы. setup() выполняется при запуске один раз, loop() повторяется постоянно.</p></article>
         <article class="material-card"><h3>Потенциометр и analogRead()</h3><p>Потенциометр изменяет напряжение на среднем выводе. analogRead() считывает его с аналогового входа. В проектах «Мольберт» значения A0 и A1 переводятся в координаты от 0 до 7 для матрицы 8×8.</p></article>
