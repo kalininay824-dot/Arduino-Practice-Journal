@@ -1232,9 +1232,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
           </div>
         </div>
         <div class="work-card-bottom">
-          <span class="work-status">● 4 изображения · 2 видео</span>
+          <span class="work-status">● 4 изображения · 1 видео Tinkercad</span>
           <div class="project-actions">
             <button class="open-work" onclick="openProjectDetails('details-parking-radar')">Подробнее о работе →</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-parking-radar-simulation')">Видео симуляции</button>
           </div>
         <button class="mark-complete" type="button" data-work-id="work-07" onclick="toggleWorkCompleted('work-07')">☆ В планах</button>
         </div>
@@ -1257,12 +1258,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
       <article class="work-card" data-category="practice" data-date="2026-12-04" data-work-id="work-09" data-search="уп 2.3 парковочный радар фактическая схема датчик силы FSR давление нажатие lcd rgb">
         <div class="work-card-top">
           <div class="work-number">УП №2.3 · 4 ДЕКАБРЯ 2026 · 2/100</div>
-          <h3>Парковочный радар — фактическая модель контроля силы нажатия</h3>
-          <p>В итоговой сборке HC-SR04 заменён датчиком силы FSR. Устройство измеряет нажатие, отображает значение на LCD и управляет RGB-индикацией и зуммером.</p>
+          <h3>УП №2.3 — парковочный радар: фактический вариант FSR</h3>
+          <p>В исходном задании требовался ультразвуковой HC-SR04. В присланном ответе фактически собрана другая модель: датчик силы FSR измеряет нажатие, показывает состояние на LCD и управляет RGB-индикацией и зуммером. Это отличие отдельно раскрыто в отчёте.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>FSR · A0</span><span>LCD I2C</span><span>RGB LED</span><span>Зуммер</span></div>
         </div>
         <div class="work-card-bottom">
-          <span class="work-status">● 3 тестовых состояния · 1 видео по FSR</span>
+          <span class="work-status">● Задание HC-SR04 · ответ FSR · 1 видео</span>
           <div class="project-actions">
             <button class="open-work" onclick="openProjectDetails('details-fsr-23')">Подробнее →</button>
             <button class="open-video" onclick="openVideoFromProject('archive-fsr-tinkercad')">Tinkercad</button>
@@ -1898,7 +1899,7 @@ const unsigned long BLINK_INTERVAL = 250;
             <tr><td>Среднее нажатие</td><td>360</td><td>Medium pressure</td><td>Оранжевый, прерывистый сигнал</td></tr>
             <tr><td>Сильное нажатие</td><td>914</td><td>HIGH PRESSURE!</td><td>Красный, непрерывный сигнал</td></tr>
           </tbody></table>
-          <div class="video-note">Для УП №2.3 подтверждена запись симуляции Tinkercad (16,2 с): на LCD видны состояние No pressure при значении 0 и режим HIGH PRESSURE! при высоких показаниях. Второй приложенный ролик показывает отдельную физическую схему с надписью PUMP ON; его связь с FSR-проектом не подтверждена, поэтому он вынесен в видеотеку как дополнительная демонстрация, а не как доказательство работы №2.3. Если MP4 ещё не загружен в репозиторий, нажмите соответствующую запись видеотеки и выберите файл с компьютера.</div>
+          <div class="video-note">В видеозаписи Tinkercad (16,2 с) непосредственно видны Force = 0 / No pressure и Force = 914 / HIGH PRESSURE!. Значение Force = 360 / Medium pressure подтверждено отдельным снимком состояния. Дополнительная запись физической схемы показывает дисплей Level 1 / 43 / No Sound; она не относится к FSR и не используется как подтверждение этой работы.</div>
           <h4>Фотографии из отчёта и видео</h4>
           <div class="project-gallery">
             <a href="photos/fsr_pressure_high_914.jpg" onclick="openPhoto('photos/fsr_pressure_high_914.jpg','Сильное нажатие FSR: 914');return false;"><img src="photos/fsr_pressure_high_914.jpg" loading="lazy" alt="Сильное нажатие FSR, 914"><span>Сильное нажатие — 914</span></a>
@@ -2083,7 +2084,7 @@ void updateDisplay(int value) {
           <span class="work-status">● Отчёт и алгоритм добавлены</span>
           <div class="project-actions">
             <button class="open-work" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('binaryDuelDetails').open=true;">Подробнее →</button>
-            <button class="open-video" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});">Описание и правила</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-binary-duel')">Видео Cirkit</button>
           </div>
         <button class="mark-complete" type="button" data-work-id="work-10" onclick="toggleWorkCompleted('work-10')">☆ В планах</button>
         </div>
@@ -2225,11 +2226,33 @@ void updateDisplay(int value) {
             <small>Проверка изменения яркости в Tinkercad</small>
           </button>
 
+          <button class="video-choice" id="archive-parking-radar-simulation"
+            data-src="videos/videos/08_Parking_Radar_Tinkercad_2026-12-02.mp4"
+            data-title="Практическая работа №2.2 — Парковочный радар HC-SR04, Tinkercad"
+            data-date="2 декабря 2026 года · запись симуляции"
+            data-description="Симуляция парковочного радара на Arduino Uno: ультразвуковой датчик HC-SR04 измеряет расстояние до препятствия, LCD показывает результат, RGB-светодиод и зуммер сигнализируют о приближении."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">2 декабря 2026</span>
+            <strong>Работа №2.2 — Парковочный радар</strong>
+            <small>HC-SR04 · LCD · RGB · зуммер · Tinkercad</small>
+          </button>
+
+          <button class="video-choice" id="archive-binary-duel"
+            data-src="videos/videos/12_Binary_Duel_Cirkit_2026-12-09.mp4"
+            data-title="Практическая работа №2.4 — Бинарная схватка, Cirkit Designer"
+            data-date="9 декабря 2026 года · 15,7 секунды"
+            data-description="Запись виртуальной схемы игры в Cirkit Designer: Arduino Uno, мембранная клавиатура 4×4, LCD 16×2, светодиодная часть и сдвиговый регистр."
+            onclick="playArchiveVideo(this)">
+            <span class="video-date">9 декабря 2026</span>
+            <strong>Работа №2.4 — Бинарная схватка</strong>
+            <small>Cirkit Designer · Keypad 4×4 · LCD 16×2</small>
+          </button>
+
           <button class="video-choice" id="archive-fsr-tinkercad"
-            data-src="videos/videos/10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4"
+            data-src="videos/videos/11_LCD_Pump_On_Supplemental_2026-12-11.mp4"
             data-title="УП №2.3 — Система контроля силы нажатия FSR, Tinkercad"
             data-date="11 декабря 2026 года · 16,2 секунды"
-            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер; на видеозаписи видны значение 0 и высокие значения в диапазоне 754–914."
+            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер. В записи непосредственно видны Force = 0 / No pressure и Force = 914 / HIGH PRESSURE!."
             onclick="playArchiveVideo(this)">
             <span class="video-date">11 декабря 2026</span>
             <strong>УП №2.3 — Tinkercad</strong>
@@ -2237,13 +2260,13 @@ void updateDisplay(int value) {
           </button>
 
           <button class="video-choice" id="archive-fsr-physical"
-            data-src="videos/videos/11_LCD_Pump_On_Supplemental_2026-12-11.mp4"
-            data-title="Дополнительная физическая демонстрация — LCD: PUMP ON"
+            data-src="videos/videos/10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4"
+            data-title="Дополнительная физическая демонстрация LCD — Level 1 / 43 / No Sound"
             data-date="11 декабря 2026 года · 20,9 секунды"
-            data-description="В этом ролике показан физический макет с LCD, на котором читается PUMP ON. Видео не показывает датчик FSR и сообщения Force / Pressure, поэтому не используется как подтверждение практической работы №2.3."
+            data-description="Дополнительная вертикальная запись физической схемы с LCD; на экране видны Level 1, значение 43 и No Sound. Датчик FSR не показан, эта запись не подтверждает работу №2.3."
             onclick="playArchiveVideo(this)">
             <span class="video-date">11 декабря 2026</span>
-            <strong>Доп. видео — LCD: PUMP ON</strong>
+            <strong>Доп. видео — LCD Level 1</strong>
             <small>Физическая демонстрация · отдельная схема</small>
           </button>
 
@@ -2269,7 +2292,7 @@ void updateDisplay(int value) {
           </div>
         </div>
       </div>
-      <div class="video-note">В архиве 9 доступных видеозаписей. Выберите ролик слева или воспользуйтесь поиском. Для работ №2.2 и №2.4 пока доступны подробные описания без отдельного видеофайла.</div>
+      <div class="video-note">В архиве 11 видеозаписей по проектам и практическим работам. Выберите нужную запись слева или воспользуйтесь поиском; в проигрывателе одновременно воспроизводится только один ролик.</div>
     </section>
 
     <section class="project-details-section" id="materialsSection">
@@ -2278,8 +2301,8 @@ void updateDisplay(int value) {
         <p>Краткие пояснения по темам, использованным в проектах</p>
       </div>
       <div class="materials-grid">
-        <article class="material-card"><h3>Общий отчёт по учебной практике</h3><p>Единый отчёт по работам №2.1–2.4 с таблицами компонентов, схемами, скетчами, результатами проверки и иллюстрациями. <a href="docs/Общий_отчет_Калинин_РПО-254_2026_ПОЛНЫЙ.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Общий_отчет_Калинин_РПО-254_2026_ПОЛНЫЙ.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
-        <article class="material-card"><h3>Практическая работа №2.3 — контроль силы нажатия</h3><p>Индивидуальный отчёт по системе на датчике FSR: состав компонентов, схема соединений, алгоритм, полный скетч и результаты проверки. <a href="docs/Отчет_Практическая_работа_2.3_Калинин_РПО-254.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Отчет_Практическая_работа_2.3_Калинин_РПО-254.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
+        <article class="material-card"><h3>Общий отчёт по учебной практике</h3><p>Единый отчёт по работам №2.1–2.4 с таблицами компонентов, схемами, скетчами, результатами проверки и иллюстрациями. <a href="docs/Practice_Report_RPO-254_Kalinin_2026.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Practice_Report_RPO-254_Kalinin_2026.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
+        <article class="material-card"><h3>Практическая работа №2.3 — контроль силы нажатия</h3><p>Индивидуальный отчёт по системе на датчике FSR: состав компонентов, схема соединений, алгоритм, полный скетч и результаты проверки. <a href="docs/Practical_2-3_FSR_Individual_Report.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Practical_2-3_FSR_Individual_Report.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
         <article class="material-card"><h3>Arduino UNO и микроконтроллер</h3><p>Arduino UNO принимает сигналы от кнопок и аналоговых регуляторов, обрабатывает их по скетчу и управляет внешними компонентами через цифровые, аналоговые и PWM-выводы. setup() выполняется при запуске один раз, loop() повторяется постоянно.</p></article>
         <article class="material-card"><h3>Потенциометр и analogRead()</h3><p>Потенциометр изменяет напряжение на среднем выводе. analogRead() считывает его с аналогового входа. В проектах «Мольберт» значения A0 и A1 переводятся в координаты от 0 до 7 для матрицы 8×8.</p></article>
         <article class="material-card"><h3>ШИМ и analogWrite()</h3><p>Широтно-импульсная модуляция изменяет долю времени, когда цифровой сигнал находится в HIGH. Значение 0 соответствует выключенному выходу, 255 — максимальному уровню. В работе №2.1 используется вывод D11.</p></article>
