@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arduino Practice Journal</title>
+<title>Arduino Practice Journal — Электронный журнал РПО-254</title>
+<meta name="description" content="Электронный журнал практических работ по Arduino: проекты, схемы, программный код, отчёты и видеодемонстрации студента группы РПО-254.">
+<meta name="theme-color" content="#0b1020">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -894,6 +896,83 @@ button, input { font: inherit; }
     padding: 17px;
   }
 }
+
+/* ===== Journal refresh: controls, accessibility and responsive layout ===== */
+html { scroll-behavior:smooth; scroll-padding-top:24px; }
+button,select,input { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid rgba(96,165,250,.85); outline-offset:3px; }
+.topbar { flex-wrap:wrap; }
+.hero { position:relative; overflow:hidden; }
+.hero:after { content:"ARDUINO"; position:absolute; right:22px; bottom:-20px; font-size:clamp(56px,9vw,122px); line-height:1; font-weight:800; letter-spacing:.08em; color:rgba(255,255,255,.025); pointer-events:none; }
+.work-controls { background:linear-gradient(135deg,rgba(24,34,57,.95),rgba(18,26,45,.96)); border:1px solid var(--border); border-radius:16px; padding:16px; margin:-2px 0 20px; }
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; }
+.filter-chip { border:1px solid var(--border); background:#101a2d; color:var(--muted); border-radius:999px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer; transition:.18s ease; }
+.filter-chip:hover { color:var(--text); border-color:#58739b; transform:translateY(-1px); }
+.filter-chip.active { color:#071a14; background:var(--accent); border-color:var(--accent); }
+.work-tools-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap; }
+.sort-control { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:12px; }
+.sort-control select { background:#0d1729; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 11px; min-width:180px; }
+.work-tool-buttons { display:flex; gap:8px; flex-wrap:wrap; }
+.text-action { background:transparent; border:1px solid var(--border); border-radius:9px; color:var(--accent2); padding:9px 11px; cursor:pointer; font-size:12px; }
+.text-action:hover { background:#1b2940; border-color:var(--accent2); }
+.work-results { color:var(--muted); font-size:11px; margin-top:13px; }
+.work-card { display:flex; flex-direction:column; min-height:100%; }
+.work-card-top { flex:1; }
+.work-card-bottom { gap:10px; flex-wrap:wrap; }
+.work-status { line-height:1.5; }
+.mark-complete { border:1px solid #38516e; background:#132238; color:#b7c7dc; border-radius:9px; padding:9px 11px; font-size:11px; font-weight:700; cursor:pointer; transition:.18s ease; white-space:nowrap; }
+.mark-complete:hover { border-color:var(--accent); color:var(--accent); }
+.work-card.completed { border-color:#36765e; }
+.work-card.completed .work-number:after { content:"  ✓ ВЫПОЛНЕНО"; color:var(--accent); letter-spacing:.4px; }
+.mark-complete.is-complete { color:#081a12; border-color:var(--accent); background:var(--accent); }
+.progress-track { width:100%; height:5px; border-radius:999px; background:#26334c; overflow:hidden; margin-top:11px; }
+.progress-track span { display:block; width:0; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:inherit; transition:width .25s ease; }
+.progress-caption { color:var(--muted); font-size:10px; margin-top:6px; }
+.video-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 13px; flex-wrap:wrap; }
+.video-tools input { flex:1; min-width:220px; background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:11px 13px; }
+.video-tools span { color:var(--muted); font-size:11px; }
+.video-choice { position:relative; padding-left:17px; }
+.video-choice:before { content:"▶"; color:var(--accent); position:absolute; left:2px; top:17px; font-size:10px; }
+.video-choice strong { padding-right:4px; }
+.video-player { aspect-ratio:16/9; object-fit:contain; }
+.video-viewer { position:sticky; top:15px; }
+.mobile-menu-toggle,.menu-overlay { display:none; }
+.stat-card { min-width:0; }
+.stat-number { letter-spacing:-.04em; }
+.work-card[hidden],.video-choice[hidden] { display:none !important; }
+.project-gallery img { transition:transform .2s ease,border-color .2s ease; }
+.project-gallery a:hover img { transform:translateY(-2px); border-color:var(--accent2); }
+.project-detail-card { scroll-margin-top:18px; }
+.project-detail-card[open] > summary { color:var(--accent); }
+.footer { line-height:1.7; }
+@media(max-width:800px){.video-viewer{position:static;}}
+@media(max-width:650px){
+ .mobile-menu-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;}
+ .topbar{align-items:stretch;gap:10px;}
+ .top-actions{width:100%;flex-wrap:wrap;}
+ .top-actions .search{flex:1;min-width:0;}
+ .sidebar{display:block;width:min(84vw,300px);min-width:0;z-index:1101;transform:translateX(-105%);transition:transform .24s ease;box-shadow:18px 0 45px rgba(0,0,0,.35);}
+ body.menu-open .sidebar{transform:translateX(0);}
+ .menu-overlay{display:none;position:fixed;inset:0;z-index:1100;width:100%;height:100%;border:0;border-radius:0;background:rgba(2,7,16,.68);}
+ body.menu-open .menu-overlay{display:block;}
+ .main{margin-left:0;width:100%;padding:15px;}
+ .filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ .filter-chip{width:100%;}
+ .work-tools-row{align-items:stretch;}
+ .sort-control{justify-content:space-between;width:100%;}
+ .sort-control select{flex:1;}
+ .work-tool-buttons{width:100%;}
+ .work-tool-buttons button{flex:1;}
+ .work-card-bottom{align-items:flex-start;}
+ .project-actions{width:100%;}
+ .project-actions button{flex:1;}
+ .video-library{grid-template-columns:1fr;}
+ .video-playlist{max-height:350px;overflow:auto;padding-right:3px;}
+ .video-viewer{padding:12px;}
+ .hero:after{display:none;}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+
 </style>
 </head>
 
@@ -902,7 +981,8 @@ button, input { font: inherit; }
 <div class="layout">
 
 <!-- SIDEBAR -->
-<aside class="sidebar">
+<button class="menu-overlay" id="menuOverlay" type="button" aria-label="Закрыть меню" onclick="closeMobileMenu()"></button>
+<aside class="sidebar" id="siteSidebar">
   <div class="logo">
     <div class="logo-icon">⚡</div>
     <div class="logo-text">
@@ -961,12 +1041,13 @@ button, input { font: inherit; }
 <main class="main">
 
   <div class="topbar">
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="siteSidebar" onclick="toggleMobileMenu()">☰ Меню</button>
     <div class="breadcrumb">
       Электронный журнал / <strong id="breadcrumbCurrent">Главная</strong>
     </div>
 
     <div class="top-actions">
-      <input class="search" id="searchInput" placeholder="Поиск практической работы..." oninput="searchWorks()">
+      <input class="search" id="searchInput" placeholder="Поиск по работам... ( / )" aria-label="Поиск практических работ" oninput="searchWorks()">
       <div class="status">● Журнал активен</div>
     </div>
   </div>
@@ -1005,14 +1086,16 @@ button, input { font: inherit; }
 
       <div class="stat-card">
         <div class="stat-icon">✅</div>
-        <div class="stat-number">10</div>
-        <div class="stat-label">Добавлено в журнал</div>
+        <div class="stat-number" id="completedWorks">0</div>
+        <div class="stat-label">Отмечено выполненными</div>
+        <div class="progress-track"><span id="completionBar"></span></div>
+        <div class="progress-caption" id="completionCaption">0% выполнено</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-icon">🎥</div>
-        <div class="stat-number">7</div>
-        <div class="stat-label">Видео в репозитории</div>
+        <div class="stat-number" id="totalVideos">9</div>
+        <div class="stat-label">Видео в архиве</div>
       </div>
 
       <div class="stat-card">
@@ -1024,68 +1107,97 @@ button, input { font: inherit; }
 
     <div class="section-title" id="worksSection">
       <h2>Практические работы</h2>
-      <p>Выберите работу для подробного изучения</p>
+      <p>Найдите работу, отфильтруйте список или отметьте выполненное</p>
     </div>
+
+    <section class="work-controls" aria-label="Поиск и фильтры практических работ">
+      <div class="filter-row" role="group" aria-label="Фильтр по типу работ">
+        <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true" onclick="setWorkFilter('all',this)">Все работы</button>
+        <button class="filter-chip" type="button" data-filter="practice" aria-pressed="false" onclick="setWorkFilter('practice',this)">Практические</button>
+        <button class="filter-chip" type="button" data-filter="project" aria-pressed="false" onclick="setWorkFilter('project',this)">Проекты</button>
+        <button class="filter-chip" type="button" data-filter="game" aria-pressed="false" onclick="setWorkFilter('game',this)">Игры</button>
+      </div>
+      <div class="work-tools-row">
+        <label class="sort-control" for="workSort">Сортировка
+          <select id="workSort" onchange="sortWorks(this.value)">
+            <option value="default">По порядку журнала</option>
+            <option value="newest">Сначала новые</option>
+            <option value="oldest">Сначала старые</option>
+            <option value="title">По названию</option>
+          </select>
+        </label>
+        <div class="work-tool-buttons">
+          <button class="text-action" type="button" onclick="toggleAllDetails()">Развернуть описания</button>
+          <button class="text-action" type="button" onclick="resetWorkFilters()">Сбросить фильтры</button>
+        </div>
+      </div>
+      <div class="work-results" id="workResultCount" aria-live="polite">Показано 10 из 10 работ</div>
+    </section>
 
     <div class="work-grid" id="workGrid">
 
       <!-- PROJECT: MOLBERT -->
-      <article class="work-card" data-search="проект 4 мольберт матрица светодиодная 8x8 потенциометры 74hc595">
+      <article class="work-card" data-category="project" data-date="2026-10-16" data-work-id="work-01" data-search="проект 4 мольберт матрица светодиодная 8x8 потенциометры 74hc595">
         <div class="work-card-top">
           <div class="work-number">ПРОЕКТ №4 · УРОВЕНЬ 2 · 16 ОКТЯБРЯ</div>
           <h3>Мольберт</h3>
           <p>Электронный мольберт: управление светящейся точкой на матрице 8×8 с помощью двух потенциометров.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>Матрица 8×8</span><span>74HC595</span><span>2 потенциометра</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-molbert')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-molbert')">Видео</button></div></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-molbert')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-molbert')">Видео</button></div><button class="mark-complete" type="button" data-work-id="work-01" onclick="toggleWorkCompleted('work-01')">☆ В планах</button>
+        </div>
       </article>
 
       <!-- PROJECT: PING PONG -->
-      <article class="work-card" data-search="пинг понг ping pong игра два игрока светодиоды кнопки пьезодинамик">
+      <article class="work-card" data-category="game" data-date="2026-10-23" data-work-id="work-02" data-search="пинг понг ping pong игра два игрока светодиоды кнопки пьезодинамик">
         <div class="work-card-top">
           <div class="work-number">ПРОЕКТ · УРОВЕНЬ 4 · 23 ОКТЯБРЯ</div>
           <h3>Пинг-Понг</h3>
           <p>Игра для двух игроков: светодиоды показывают движение мяча, а кнопки используются для отражения удара.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>6 светодиодов</span><span>2 кнопки</span><span>Звук</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-pingpong')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-pingpong')">Видео</button></div></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-pingpong')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-pingpong')">Видео</button></div><button class="mark-complete" type="button" data-work-id="work-02" onclick="toggleWorkCompleted('work-02')">☆ В планах</button>
+        </div>
       </article>
 
       <!-- PROJECT: CATCH THE MOLE -->
-      <article class="work-card" data-search="поймай крота catch the mole проект 8 четыре кнопки lcd дисплей">
+      <article class="work-card" data-category="game" data-date="2026-10-30" data-work-id="work-03" data-search="поймай крота catch the mole проект 8 четыре кнопки lcd дисплей">
         <div class="work-card-top">
           <div class="work-number">ПРОЕКТ №8 · УРОВЕНЬ 3 · 30 ОКТЯБРЯ</div>
           <h3>Поймай крота</h3>
           <p>Игра на Arduino с четырьмя игровыми кнопками, световой индикацией, звуковой обратной связью и подсчётом очков.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>4 кнопки</span><span>LCD 16×2</span><span>Пьезодинамик</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-mole')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-mole')">Видео</button></div></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-mole')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-mole')">Видео</button></div><button class="mark-complete" type="button" data-work-id="work-03" onclick="toggleWorkCompleted('work-03')">☆ В планах</button>
+        </div>
       </article>
 
       <!-- PROJECT: MORSE TELEGRAPH -->
-      <article class="work-card" data-search="световой телеграф матрица 8x8 max7219 морзе проект 10">
+      <article class="work-card" data-category="project" data-date="2026-11-06" data-work-id="work-04" data-search="световой телеграф матрица 8x8 max7219 морзе проект 10">
         <div class="work-card-top">
           <div class="work-number">ПРОЕКТ №10 · УРОВЕНЬ 4 · 6 НОЯБРЯ</div>
           <h3>Световой телеграф на матрице MAX7219</h3>
           <p>Ввод точек и тире азбуки Морзе одной кнопкой, звуковая сигнализация и отображение расшифрованной буквы на матрице.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>MAX7219</span><span>Азбука Морзе</span><span>Кнопка</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-telegraph')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-telegraph')">Видео</button></div></div>
+        <div class="work-card-bottom"><span class="work-status">● 2 фотографии · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-telegraph')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-telegraph')">Видео</button></div><button class="mark-complete" type="button" data-work-id="work-04" onclick="toggleWorkCompleted('work-04')">☆ В планах</button>
+        </div>
       </article>
 
       <!-- PROJECT: FIRE WATER EARTH -->
-      <article class="work-card" data-search="огонь вода земля rgb светодиод два игрока проект 9">
+      <article class="work-card" data-category="game" data-date="2026-11-11" data-work-id="work-05" data-search="огонь вода земля rgb светодиод два игрока проект 9">
         <div class="work-card-top">
           <div class="work-number">ПРОЕКТ №9 · УРОВЕНЬ 4 · 11 НОЯБРЯ</div>
           <h3>Огонь, вода, земля</h3>
           <p>Схема на Arduino с двумя RGB-светодиодами и двумя кнопками для переключения цветовой индикации игроков.</p>
           <div class="work-meta"><span>Arduino Uno</span><span>2 RGB LED</span><span>2 кнопки</span><span>6 резисторов</span></div>
         </div>
-        <div class="work-card-bottom"><span class="work-status">● 1 фотография · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-firewater')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-firewater')">Видео</button></div></div>
+        <div class="work-card-bottom"><span class="work-status">● 1 фотография · 1 видео</span><div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-firewater')">Подробнее →</button><button class="open-video" onclick="openVideoFromProject('archive-firewater')">Видео</button></div><button class="mark-complete" type="button" data-work-id="work-05" onclick="toggleWorkCompleted('work-05')">☆ В планах</button>
+        </div>
       </article>
 
       <!-- WORK 2.1 -->
-      <article class="work-card" data-search="2.1 яркость светодиода управление яркостью pwm arduino кнопка">
+      <article class="work-card" data-category="practice" data-date="2026-11-27" data-work-id="work-06" data-search="2.1 яркость светодиода управление яркостью pwm arduino кнопка">
         <div class="work-card-top">
           <div class="work-number">ПРАКТИЧЕСКАЯ РАБОТА №2.1</div>
           <h3>Управление яркостью светодиода</h3>
@@ -1105,11 +1217,12 @@ button, input { font: inherit; }
         <div class="work-card-bottom">
           <span class="work-status">● Материал добавлен</span>
           <button class="open-work" onclick="openWork('work21')">Открыть работу →</button>
+        <button class="mark-complete" type="button" data-work-id="work-06" onclick="toggleWorkCompleted('work-06')">☆ В планах</button>
         </div>
       </article>
 
       <!-- PRACTICAL WORK 2.2: PARKING RADAR -->
-      <article class="work-card" data-search="2.2 парковочный радар парктроник hc-sr04 ультразвуковой датчик lcd i2c rgb зуммер расстояние">
+      <article class="work-card" data-category="practice" data-date="2026-12-02" data-work-id="work-07" data-search="2.2 парковочный радар парктроник hc-sr04 ультразвуковой датчик lcd i2c rgb зуммер расстояние">
         <div class="work-card-top">
           <div class="work-number">ПРАКТИЧЕСКАЯ РАБОТА №2.2 · 2 ДЕКАБРЯ 2026</div>
           <h3>Парковочный радар — HC-SR04 + LCD</h3>
@@ -1121,14 +1234,13 @@ button, input { font: inherit; }
         <div class="work-card-bottom">
           <span class="work-status">● 4 изображения · 2 видео</span>
           <div class="project-actions">
-            <button class="open-work" onclick="openProjectDetails('details-parking-radar')">Подробнее →</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-parking-simulation')">Симуляция</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-parking-physical')">Сборка</button>
+            <button class="open-work" onclick="openProjectDetails('details-parking-radar')">Подробнее о работе →</button>
           </div>
+        <button class="mark-complete" type="button" data-work-id="work-07" onclick="toggleWorkCompleted('work-07')">☆ В планах</button>
         </div>
       </article>
 
-      <article class="work-card" data-search="электронный сейф пароль 1234 клавиатура 4x4 74hc595 lcd">
+      <article class="work-card" data-category="project" data-date="2026-12-03" data-work-id="work-08" data-search="электронный сейф пароль 1234 клавиатура 4x4 74hc595 lcd">
         <div class="work-card-top">
           <div class="work-number">ДОПОЛНИТЕЛЬНЫЙ ПРОЕКТ · ЭЛЕКТРОННЫЙ СЕЙФ</div>
           <h3>Электронный сейф</h3>
@@ -1138,10 +1250,11 @@ button, input { font: inherit; }
         <div class="work-card-bottom">
           <span class="work-status">● Пароль 1234 · блокировка после 3 ошибок</span>
           <div class="project-actions"><button class="open-work" onclick="openProjectDetails('details-electronic-safe')">Подробнее →</button></div>
+        <button class="mark-complete" type="button" data-work-id="work-08" onclick="toggleWorkCompleted('work-08')">☆ В планах</button>
         </div>
       </article>
 
-      <article class="work-card" data-search="уп 2.3 парковочный радар фактическая схема датчик силы FSR давление нажатие lcd rgb">
+      <article class="work-card" data-category="practice" data-date="2026-12-04" data-work-id="work-09" data-search="уп 2.3 парковочный радар фактическая схема датчик силы FSR давление нажатие lcd rgb">
         <div class="work-card-top">
           <div class="work-number">УП №2.3 · 4 ДЕКАБРЯ 2026 · 2/100</div>
           <h3>Парковочный радар — фактическая модель контроля силы нажатия</h3>
@@ -1153,8 +1266,9 @@ button, input { font: inherit; }
           <div class="project-actions">
             <button class="open-work" onclick="openProjectDetails('details-fsr-23')">Подробнее →</button>
             <button class="open-video" onclick="openVideoFromProject('archive-fsr-tinkercad')">Tinkercad</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-fsr-physical')">Физическая сборка</button>
+            <button class="open-video" onclick="openVideoFromProject('archive-fsr-physical')">Доп. видео LCD</button>
           </div>
+        <button class="mark-complete" type="button" data-work-id="work-09" onclick="toggleWorkCompleted('work-09')">☆ В планах</button>
         </div>
       </article>
 
@@ -1790,7 +1904,7 @@ const unsigned long BLINK_INTERVAL = 250;
             <a href="photos/fsr_pressure_high_914.jpg" onclick="openPhoto('photos/fsr_pressure_high_914.jpg','Сильное нажатие FSR: 914');return false;"><img src="photos/fsr_pressure_high_914.jpg" loading="lazy" alt="Сильное нажатие FSR, 914"><span>Сильное нажатие — 914</span></a>
             <a href="photos/fsr_pressure_none_0.jpg" onclick="openPhoto('photos/fsr_pressure_none_0.jpg','Нет нажатия FSR: 0');return false;"><img src="photos/fsr_pressure_none_0.jpg" loading="lazy" alt="Нет нажатия FSR, 0"><span>Без нажатия — 0</span></a>
             <a href="photos/fsr_pressure_medium_360.jpg" onclick="openPhoto('photos/fsr_pressure_medium_360.jpg','Среднее нажатие FSR: 360');return false;"><img src="photos/fsr_pressure_medium_360.jpg" loading="lazy" alt="Среднее нажатие FSR, 360"><span>Среднее нажатие — 360</span></a>
-            <a href="photos/fsr_pump_on_supplemental.jpg" onclick="openPhoto('photos/fsr_pump_on_supplemental.jpg','Дополнительный ролик: LCD PUMP ON; отдельная схема');return false;"><img src="photos/fsr_pump_on_supplemental.jpg" loading="lazy" alt="Дополнительная схема с сообщением PUMP ON"><span>Доп. ролик — PUMP ON (отдельная схема)</span></a>
+            <a href="photos/lcd_level1_43_no_sound.jpg" onclick="openPhoto('photos/lcd_level1_43_no_sound.jpg','Дополнительная физическая запись: LCD Level 1, 43 / No Sound; отдельная схема');return false;"><img src="photos/lcd_level1_43_no_sound.jpg" loading="lazy" alt="Дополнительная схема с LCD Level 1, 43, No Sound"><span>Доп. физическая запись — другая схема LCD</span></a>
           </div>
           <details class="code-details"><summary>Показать полный скетч из твоего отчёта</summary>
             <pre class="code-block">#include &lt;Wire.h&gt;
@@ -1958,7 +2072,7 @@ void updateDisplay(int value) {
     </section>
 
       <!-- PROJECT 2.4: BINARY DUEL -->
-      <article class="work-card" data-search="уп 2.4 бинарная схватка двоичная десятичная система 74hc595 lcd keypad">
+      <article class="work-card" data-category="practice" data-date="2026-12-09" data-work-id="work-10" data-search="уп 2.4 бинарная схватка двоичная десятичная система 74hc595 lcd keypad">
         <div class="work-card-top">
           <div class="work-number">УП №2.4 · 9 ДЕКАБРЯ 2026 · 90/100</div>
           <h3>Бинарная схватка</h3>
@@ -1969,8 +2083,9 @@ void updateDisplay(int value) {
           <span class="work-status">● Отчёт и алгоритм добавлены</span>
           <div class="project-actions">
             <button class="open-work" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('binaryDuelDetails').open=true;">Подробнее →</button>
-            <button class="open-video" onclick="openVideoFromProject('archive-binary-duel')">Видео симуляции</button>
+            <button class="open-video" onclick="document.getElementById('binaryDuelDetails').scrollIntoView({behavior:'smooth',block:'start'});">Описание и правила</button>
           </div>
+        <button class="mark-complete" type="button" data-work-id="work-10" onclick="toggleWorkCompleted('work-10')">☆ В планах</button>
         </div>
       </article>
 
@@ -2027,8 +2142,12 @@ void updateDisplay(int value) {
         <p>Выберите одну запись — откроется только выбранное видео</p>
       </div>
 
+      <div class="video-tools">
+        <input id="videoSearchInput" type="search" placeholder="Найти видео по названию или теме..." aria-label="Поиск по видеозаписям" oninput="searchVideos()">
+        <span id="videoCountLabel" aria-live="polite">9 видеозаписей</span>
+      </div>
       <div class="video-library">
-        <div class="video-playlist" aria-label="Список видеозаписей">
+        <div class="video-playlist" id="videoPlaylist" aria-label="Список видеозаписей">
           <button class="video-choice" id="archive-molbert"
             data-src="videos/videos/01_Molbert_2026-10-21.mp4"
             data-title="Проект №4. Мольберт"
@@ -2106,32 +2225,11 @@ void updateDisplay(int value) {
             <small>Проверка изменения яркости в Tinkercad</small>
           </button>
 
-          <button class="video-choice" id="archive-parking-simulation"
-            data-src="videos/videos/08_Parking_Radar_Tinkercad_2026-12-02.mp4"
-            data-title="Практическая работа №2.2 — Парковочный радар, симуляция Tinkercad"
-            data-date="2 декабря 2026 года · 40,8 секунды"
-            data-description="Запись виртуальной модели Tinkercad: Arduino UNO, ультразвуковой датчик HC-SR04, RGB-светодиод, зуммер и LCD 16×2. На дисплее отображается измеренная дистанция."
-            onclick="playArchiveVideo(this)">
-            <span class="video-date">2 декабря 2026</span>
-            <strong>Работа №2.2 — Симуляция Tinkercad</strong>
-            <small>HC-SR04 · LCD · измерение расстояния</small>
-          </button>
-
-          <button class="video-choice" id="archive-parking-physical"
-            data-src="videos/videos/09_Parking_Radar_Physical_2026-12-02.mp4"
-            data-title="Практическая работа №2.2 — Парковочный радар, физическая сборка"
-            data-date="2 декабря 2026 года · 25,5 секунды"
-            data-description="Видеозапись физической сборки парковочного радара на Arduino UNO с датчиком HC-SR04, макетной платой и LCD-дисплеем."
-            onclick="playArchiveVideo(this)">
-            <span class="video-date">2 декабря 2026</span>
-            <strong>Работа №2.2 — Физическая сборка</strong>
-            <small>Реальная плата · HC-SR04 · LCD</small>
-          </button>
           <button class="video-choice" id="archive-fsr-tinkercad"
             data-src="videos/videos/10_FSR_Pressure_Control_Tinkercad_2026-12-11.mp4"
             data-title="УП №2.3 — Система контроля силы нажатия FSR, Tinkercad"
             data-date="11 декабря 2026 года · 16,2 секунды"
-            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер; на видеозаписи видны значение 0 и высокие значения в диапазоне 754–914." data-local-input="fsrTinkercadVideoInput"
+            data-description="Виртуальная схема Tinkercad: Arduino UNO, FSR, LCD 16×2, RGB-светодиод и зуммер; на видеозаписи видны значение 0 и высокие значения в диапазоне 754–914."
             onclick="playArchiveVideo(this)">
             <span class="video-date">11 декабря 2026</span>
             <strong>УП №2.3 — Tinkercad</strong>
@@ -2143,25 +2241,12 @@ void updateDisplay(int value) {
             data-title="Дополнительная физическая демонстрация — LCD: PUMP ON"
             data-date="11 декабря 2026 года · 20,9 секунды"
             data-description="В этом ролике показан физический макет с LCD, на котором читается PUMP ON. Видео не показывает датчик FSR и сообщения Force / Pressure, поэтому не используется как подтверждение практической работы №2.3."
-            data-local-input="pumpOnDemoVideoInput"
             onclick="playArchiveVideo(this)">
             <span class="video-date">11 декабря 2026</span>
             <strong>Доп. видео — LCD: PUMP ON</strong>
             <small>Физическая демонстрация · отдельная схема</small>
           </button>
 
-          <button class="video-choice" id="archive-binary-duel"
-            data-src="videos/videos/12_Binary_Duel_Cirkit_2026-12-09.mp4"
-            data-title="УП №2.4 — Бинарная схватка, виртуальная схема"
-            data-date="9 декабря 2026 года · 15,7 секунды"
-            data-description="Запись виртуальной схемы бинарной игры в Cirkit Designer: Arduino Uno, клавиатура 4×4, LCD 16×2, светодиоды, 74HC595 и пьезодинамик."
-            onclick="playArchiveVideo(this)">
-            <span class="video-date">9 декабря 2026</span>
-            <strong>УП №2.4 — Бинарная схватка</strong>
-            <small>Cirkit Designer · Keypad 4×4 · LCD · 74HC595</small>
-          </button>
-          <input id="fsrTinkercadVideoInput" type="file" accept="video/mp4,video/*" hidden onchange="playLocalArchiveVideo(this, 'archive-fsr-tinkercad')">
-          <input id="pumpOnDemoVideoInput" type="file" accept="video/mp4,video/*" hidden onchange="playLocalArchiveVideo(this, 'archive-fsr-physical')">
         </div>
 
         <div class="video-viewer">
@@ -2184,7 +2269,7 @@ void updateDisplay(int value) {
           </div>
         </div>
       </div>
-      <div class="video-note">В списке одновременно отображаются названия записей, а видеопроигрыватель один. Для двух новых MP4 предусмотрен выбор файла с компьютера: это позволяет посмотреть запись даже до её публикации в репозитории. Чтобы ролик воспроизводился автоматически у всех посетителей сайта, MP4 нужно добавить в папку <code>videos/videos</code> репозитория.</div>
+      <div class="video-note">В архиве 9 доступных видеозаписей. Выберите ролик слева или воспользуйтесь поиском. Для работ №2.2 и №2.4 пока доступны подробные описания без отдельного видеофайла.</div>
     </section>
 
     <section class="project-details-section" id="materialsSection">
@@ -2194,6 +2279,7 @@ void updateDisplay(int value) {
       </div>
       <div class="materials-grid">
         <article class="material-card"><h3>Общий отчёт по учебной практике</h3><p>Единый отчёт по работам №2.1–2.4 с таблицами компонентов, схемами, скетчами, результатами проверки и иллюстрациями. <a href="docs/Общий_отчет_Калинин_РПО-254_2026_ПОЛНЫЙ.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Общий_отчет_Калинин_РПО-254_2026_ПОЛНЫЙ.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
+        <article class="material-card"><h3>Практическая работа №2.3 — контроль силы нажатия</h3><p>Индивидуальный отчёт по системе на датчике FSR: состав компонентов, схема соединений, алгоритм, полный скетч и результаты проверки. <a href="docs/Отчет_Практическая_работа_2.3_Калинин_РПО-254.pdf" target="_blank" rel="noopener">Открыть PDF</a> · <a href="docs/Отчет_Практическая_работа_2.3_Калинин_РПО-254.docx" target="_blank" rel="noopener">Скачать Word</a></p></article>
         <article class="material-card"><h3>Arduino UNO и микроконтроллер</h3><p>Arduino UNO принимает сигналы от кнопок и аналоговых регуляторов, обрабатывает их по скетчу и управляет внешними компонентами через цифровые, аналоговые и PWM-выводы. setup() выполняется при запуске один раз, loop() повторяется постоянно.</p></article>
         <article class="material-card"><h3>Потенциометр и analogRead()</h3><p>Потенциометр изменяет напряжение на среднем выводе. analogRead() считывает его с аналогового входа. В проектах «Мольберт» значения A0 и A1 переводятся в координаты от 0 до 7 для матрицы 8×8.</p></article>
         <article class="material-card"><h3>ШИМ и analogWrite()</h3><p>Широтно-импульсная модуляция изменяет долю времени, когда цифровой сигнал находится в HIGH. Значение 0 соответствует выключенному выходу, 255 — максимальному уровню. В работе №2.1 используется вывод D11.</p></article>
@@ -2752,6 +2838,7 @@ function selectWork21Video(source, title, button) {
 }
 
 function showHome() {
+  closeMobileMenu();
   document.getElementById("homeView").style.display = "block";
   document.getElementById("detailView").style.display = "none";
   document.getElementById("breadcrumbCurrent").textContent = "Главная";
@@ -2806,6 +2893,29 @@ function searchWorks() {
   document.getElementById("emptyMessage").style.display =
     found === 0 ? "block" : "none";
 }
+
+/* ===== Interactive journal controls ===== */
+let activeWorkFilter = "all";
+let expandedDetails = false;
+const completionStorageKey = "arduino-practice-journal-completed-v1";
+function closeMobileMenu(){document.body.classList.remove("menu-open");const t=document.getElementById("mobileMenuToggle");if(t)t.setAttribute("aria-expanded","false");}
+function toggleMobileMenu(){const open=!document.body.classList.contains("menu-open");document.body.classList.toggle("menu-open",open);const t=document.getElementById("mobileMenuToggle");if(t)t.setAttribute("aria-expanded",String(open));}
+function setWorkFilter(filter){activeWorkFilter=filter||"all";document.querySelectorAll(".filter-chip").forEach(c=>{const a=c.dataset.filter===activeWorkFilter;c.classList.toggle("active",a);c.setAttribute("aria-pressed",String(a));});applyWorkFilters();}
+function sortWorks(mode){const grid=document.getElementById("workGrid");if(!grid)return;const cards=[...grid.querySelectorAll(".work-card")];cards.sort((a,b)=>{if(mode==="title")return(a.querySelector("h3")?.textContent||"").localeCompare(b.querySelector("h3")?.textContent||"","ru");if(mode==="newest"||mode==="oldest"){const d=(a.dataset.date||"").localeCompare(b.dataset.date||"");return mode==="newest"?-d:d;}return Number(a.dataset.originalOrder||0)-Number(b.dataset.originalOrder||0);});cards.forEach(c=>grid.appendChild(c));applyWorkFilters();}
+function applyWorkFilters(){const grid=document.getElementById("workGrid");if(!grid)return;const q=(document.getElementById("searchInput")?.value||"").trim().toLocaleLowerCase("ru");const cards=[...grid.querySelectorAll(".work-card")];let shown=0;cards.forEach(c=>{const hay=(c.dataset.search||"")+" "+c.innerText;const match=(!q||hay.toLocaleLowerCase("ru").includes(q))&&(activeWorkFilter==="all"||c.dataset.category===activeWorkFilter);c.hidden=!match;if(match)shown++;});const label=document.getElementById("workResultCount");if(label)label.textContent="Показано "+shown+" из "+cards.length+" работ";const empty=document.getElementById("emptyMessage");if(empty)empty.style.display=shown===0?"block":"none";}
+function searchWorks(){applyWorkFilters();}
+function resetWorkFilters(){const s=document.getElementById("searchInput");if(s)s.value="";const sort=document.getElementById("workSort");if(sort)sort.value="default";setWorkFilter("all");sortWorks("default");}
+function toggleAllDetails(){const items=[...document.querySelectorAll("#projectDetailsSection .project-detail-card")];expandedDetails=!expandedDetails;items.forEach(d=>d.open=expandedDetails);const b=document.querySelector(".work-tool-buttons .text-action");if(b)b.textContent=expandedDetails?"Свернуть описания":"Развернуть описания";}
+function searchVideos(){const q=(document.getElementById("videoSearchInput")?.value||"").trim().toLocaleLowerCase("ru");const items=[...document.querySelectorAll(".video-choice")];let shown=0;items.forEach(b=>{const hay=(b.innerText+" "+(b.dataset.description||"")).toLocaleLowerCase("ru");const match=!q||hay.includes(q);b.hidden=!match;if(match)shown++;});const label=document.getElementById("videoCountLabel");if(label)label.textContent="Показано "+shown+" из "+items.length+" видеозаписей";}
+function readCompletedWorks(){try{const v=JSON.parse(localStorage.getItem(completionStorageKey)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
+function toggleWorkCompleted(id){const done=new Set(readCompletedWorks());if(done.has(id))done.delete(id);else done.add(id);try{localStorage.setItem(completionStorageKey,JSON.stringify([...done]));}catch(e){}updateCompletionUI();}
+function updateCompletionUI(){const done=new Set(readCompletedWorks());const cards=[...document.querySelectorAll(".work-card[data-work-id]")];cards.forEach(c=>{const yes=done.has(c.dataset.workId);c.classList.toggle("completed",yes);const b=c.querySelector(".mark-complete");if(b){b.classList.toggle("is-complete",yes);b.textContent=yes?"✓ Выполнено":"☆ В планах";b.setAttribute("aria-pressed",String(yes));}});const n=Math.min(done.size,cards.length),p=cards.length?Math.round(n/cards.length*100):0;const target=document.getElementById("completedWorks"),bar=document.getElementById("completionBar"),cap=document.getElementById("completionCaption");if(target)target.textContent=String(n);if(bar)bar.style.width=p+"%";if(cap)cap.textContent=p+"% выполнено";}
+function updateJournalStats(){const n=document.querySelectorAll(".work-card").length,v=document.querySelectorAll(".video-choice").length;const w=document.getElementById("totalWorks"),t=document.getElementById("totalVideos"),l=document.getElementById("videoCountLabel");if(w)w.textContent=String(n);if(t)t.textContent=String(v);if(l)l.textContent=v+" видеозаписей";}
+function installImageFallbacks(){const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17263e"/><stop offset="1" stop-color="#0b1423"/></linearGradient></defs><rect width="720" height="420" rx="20" fill="url(#g)"/><path d="M245 255l70-80 55 60 45-45 70 85H245z" fill="#263d5e"/><circle cx="490" cy="135" r="25" fill="#61e6a7" opacity=".7"/><text x="360" y="330" fill="#b4c3dc" font-size="23" font-family="Arial" text-anchor="middle">Фото пока не добавлено</text></svg>');document.querySelectorAll("img").forEach(img=>{const useFallback=()=>{if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied="1";img.src=fallback;img.alt=img.alt||"Изображение проекта пока не добавлено";img.style.objectFit="cover";};img.addEventListener("error",useFallback,{once:true});if(img.complete&&img.naturalWidth===0)useFallback();});}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMobileMenu();if(document.activeElement?.id==="searchInput"){document.getElementById("searchInput").value="";searchWorks();}}if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();document.getElementById("searchInput")?.focus();}});
+document.querySelectorAll("#workGrid .work-card").forEach((c,i)=>c.dataset.originalOrder=String(i));
+updateJournalStats();updateCompletionUI();applyWorkFilters();searchVideos();installImageFallbacks();
+
 </script>
 
 </body>
